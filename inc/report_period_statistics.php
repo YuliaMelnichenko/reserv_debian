@@ -171,7 +171,7 @@ function get_stat_set_by_range_full_ex( $startDate, $stopDate, $userID, $userRat
         && strtotime($outDateTime) > $in_dt_temp_val;
 
       if ($currentDay === 0 && !$isCompletedVisit) {
-        $unfinishedHistoricalDates[$in_dt_temp_shift] = true;
+        $unfinishedHistoricalDates[$in_dt_temp_shift] = $row;
         continue;
       }
 
@@ -237,11 +237,12 @@ function get_stat_set_by_range_full_ex( $startDate, $stopDate, $userID, $userRat
     if ( $found == 0 )
     {
       $isUnfinishedHistoricalDay = isset($unfinishedHistoricalDates[$day]);
+      $historicalVisit = $isUnfinishedHistoricalDay ? $unfinishedHistoricalDates[$day] : array();
 
-      $days_work_start[] = "0000-00-00 00:00:00";
-      $days_work_stop[] = "0000-00-00 00:00:00";
-      $days_eat_start[] = "0000-00-00 00:00:00";
-      $days_eat_stop[] = "0000-00-00 00:00:00";
+      $days_work_start[] = $historicalVisit['in_dt'] ?? "0000-00-00 00:00:00";
+      $days_work_stop[] = $historicalVisit['out_dt'] ?? "0000-00-00 00:00:00";
+      $days_eat_start[] = $historicalVisit['eat_start_dt'] ?? "0000-00-00 00:00:00";
+      $days_eat_stop[] = $historicalVisit['eat_stop_dt'] ?? "0000-00-00 00:00:00";
       $days_is_there_work_time[] = 0;
       $days_day_type[] = "NDF";
       $days_day_state[] = $isUnfinishedHistoricalDay ? "ERROR" : "NDF";

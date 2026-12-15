@@ -36,6 +36,13 @@ return function () {
     );
     test_assert_same('Командировка', normalizeStaffLeaveEvent(' Командировка '), 'A valid leave event must be trimmed');
 
+    $staffLeavesScript = file_get_contents(__DIR__ . '/../js/staff-leaves.js');
+    test_assert_true(
+        strpos($staffLeavesScript, "data.status === 'error'") !== false
+            && strpos($staffLeavesScript, 'Некорректный ответ архива') !== false,
+            'Archive UI must server errors instead of displaying them as an empty list'
+    );
+
     test_assert_same(
         array(
             'calendar_days' => 7,
@@ -60,6 +67,7 @@ return function () {
     test_assert_same('isss', $types, 'Archive filters must preserve prepared-statement parameter types');
     test_assert_same(array(156, 'Командировка', '2026-06-30', '2026-04-01'), $params, 'Archive dates must use overlap order');
     test_assert_same(true, strpos($where, 'start_date <= ? AND stop_date >= ?') !== false, 'Archive filtering must include overlapping absences');
+    test_assert_same(true, strpos($where, 'stop_date >= start_date') !== false, 'Archive filtering must skip malformed legacy rows with reversed dates');
 
     $clippedRows = clipStaffLeaveArchiveRowsToPeriod(
         array(

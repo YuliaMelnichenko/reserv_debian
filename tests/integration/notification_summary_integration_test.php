@@ -237,7 +237,7 @@ return function ($link) {
     );
 
     test_assert_same(
-        $errorPeriodStart <= $errorPeriodStop ? 4 : 0,
+        $errorPeriodStart <= $errorPeriodStop ? (isWeekEnd($errorPeriodStop) ? 3 : 4) : 0,
         get_accounting_errors_notification_count($link, $supervisorId),
         'Accounting-error menu counter must include all active errors and outstanding business trips'
     );

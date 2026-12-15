@@ -26,6 +26,7 @@ $testFiles = array(
     __DIR__ . '/legacy_datetime_audit_sql_test.php',
     __DIR__ . '/staff_leaves_archive_test.php',
     __DIR__ . '/staff_leave_norm_test.php',
+    __DIR__ . '/overtime_approval_test.php',
     __DIR__ . '/notification_summary_integration_test.php',
     __DIR__ . '/notification_decision_test.php',
 );

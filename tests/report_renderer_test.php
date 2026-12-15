@@ -40,6 +40,51 @@ return function () {
         'The report must clearly display an unfinished historical workday as an accounting error'
     );
 
+    $sessionBefore = $_SESSION ?? array();
+    $_SESSION['ss_sessid'] = 'report-renderer-test';
+    $_SESSION['ss_UserTimeZoneMins'] = 420;
+
+    try {
+        $unfinishedStats = array();
+        foreach (array(
+            0 => '2021-07-28', 1 => '2021-07-28 08:45:00',
+            2 => '0000-00-00 00:00:00', 3 => 'NDF',
+            5 => '2021-07-28 12:15:00', 6 => '0000-00-00 00:00:00',
+            8 => 'NDF', 10 => 0, 15 => 'ERROR', 16 => 0, 17 => 0,
+            18 => 0, 19 => 420, 20 => '00:00:00', 21 => 'NDF',
+        ) as $key => $value) {
+            $unfinishedStats[$key] = array($value);
+        }
+
+        $unfinishedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
+        test_assert_true(
+            strpos($unfinishedHtml, 'Приход на работу: 08:45:00') !== false
+                && strpos($unfinishedHtml, 'Уход на обед: 12:15:00') !== false,
+            'An unfinished day must show the actual recorded arrival and lunch start'
+        );
+        test_assert_true(
+            strpos($unfinishedHtml, 'Приход с обеда:') === false
+                && strpos($unfinishedHtml, 'Уход с работы:') === false,
+            'Missing marks must not be presented as recorded times'
+        );
+
+        $unfinishedStats[6][0] = '2021-07-28 13:10:00';
+        $unfinishedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
+        test_assert_true(
+            strpos($unfinishedHtml, 'Приход с обеда: 13:10:00') !== false
+                && strpos($unfinishedHtml, 'Ошибка учета: незавершённый рабочий день') !== false,
+            'A recorded lunch return must remain visible together with the unfinished-day warning'
+        );
+        test_assert_same(
+            array(0, 0, 0, 0, 0, 0),
+            get_durations($unfinishedStats[1][0], $unfinishedStats[2][0],
+                $unfinishedStats[5][0], $unfinishedStats[6][0], 'NDF', 'ERROR', 0),
+            'Displaying historical marks must not restart time calculations'
+        );
+    } finally {
+        $_SESSION = $sessionBefore;
+    }
+
     $summaryPresentation = file_get_contents(__DIR__ . '/../inc/report_summary_presentation.php');
     test_assert_true(
         strpos($summaryPresentation, 'report_summary_metric') !== false
@@ -59,6 +104,11 @@ return function () {
             && strpos($reportStyles, 'padding: 0 10px 10px 0;') !== false
             && strpos($reportScript, 'reportWindow.parentElement.getBoundingClientRect().width') !== false,
         'The report scroll area must fit inside the blue page content with right and bottom padding'
+    );
+    test_assert_true(
+        strpos($reportScript, 'nonReportWidth + reportWidth') !== false
+            && strpos($reportScript, 'Math.min(desiredWidth, viewportWidth)') !== false,
+        'The blue report background must follow a narrow table without exceeding the viewport'
     );
     test_assert_true(
         strpos($reportStyles, 'width: max-content;') !== false

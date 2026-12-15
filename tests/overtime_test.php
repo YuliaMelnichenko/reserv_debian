@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../inc/overtime.php';
+require_once __DIR__ . '/../inc/overtime_repository.php';
 
 return function () {
     test_assert_same(
@@ -26,9 +27,21 @@ return function () {
     test_assert_same('1 ч 30 мин', formatHours(1.5), 'Fractional hours must be formatted as hours and minutes');
     test_assert_same('—', formatHours(0), 'A zero duration must use the legacy empty marker');
 
-    $controller = file_get_contents(__DIR__ . '/../inc/work_overtime_controller.php');
+    foreach (array(null, 721) as $employeeId) {
+        list($sql, $types, $params) = build_overtime_daily_query(
+            '2026-07-25 00:00:00', '2026-07-25 23:59:59', $employeeId
+        );
+        test_assert_same(count($params), substr_count($sql, '?'), 'Overtime SQL must bind every parameter');
+        test_assert_same(count($params), strlen($types), 'Overtime parameter types must match their values');
+        test_assert_same(
+            '2026-07-26 00:00:00', $params[1],
+            'An inclusive report end must become an exclusive midnight boundary for interval clipping'
+        );
+    }
+
+    $repository = file_get_contents(__DIR__ . '/../inc/overtime_repository.php');
     test_assert_true(
-        strpos($controller, 'AND DATE(a.START_DT) = DATE(a.STOP_DT)') !== false,
+        strpos($repository, 'AND DATE(a.START_DT) = DATE(a.STOP_DT)') !== false,
         'A pause spanning multiple days must not be included in overtime calculations'
     );
 

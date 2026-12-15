@@ -308,6 +308,28 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
 
   $outTimeEmpty = "";
 
+  if ($isUnfinishedHistoricalDay) {
+    $tableContent = '<div class="right_table">'
+      . '<h5 class="middleBoldRed">Ошибка учета: незавершённый рабочий день</h5>';
+    $recordedMarks = array(
+      'Приход на работу' => $days_work_start,
+      'Уход на обед' => $days_eat_start,
+      'Приход с обеда' => $days_eat_stop,
+      'Уход с работы' => $days_work_stop,
+    );
+
+    foreach ($recordedMarks as $label => $dateTime) {
+      if (is_time_defined($dateTime) && strtotime($dateTime) !== false) {
+        $tableContent .= '<div><h5 class="middleSmall">' . html_escape($label)
+          . ': ' . html_escape(date('H:i:s', strtotime($dateTime))) . '</h5></div>';
+      }
+    }
+
+    $tableContent .= '</div>';
+    return '<td class="report_no_padding" bgcolor="#FFDDDD" valign="top" width="'
+      . (int)$cellWidth . '">' . $tableContent . '</td>';
+  }
+
   $workPureContent = "<h5 class=\"bigbig\">$resultPureTimeStr ($resultPureTimePartStr)</h5>";
 
   if ( $isThereData == 1 )

@@ -1842,6 +1842,7 @@ function fit_report_layout() {
   var reportHead = document.getElementById('report_window_head')
     || document.getElementById('report_window_head_single');
   var reportMain = document.getElementById('report_window_main');
+  var pageLayout = reportMain ? reportMain.closest('.report-page-layout') : null;
   var contentTable = reportWindow
     ? reportWindow.querySelector('.report-window-content-table')
     : null;
@@ -1850,6 +1851,9 @@ function fit_report_layout() {
     return;
   }
 
+  if (pageLayout) {
+    pageLayout.style.width = '';
+  }
   reportWindow.style.width = '';
   reportWindow.style.maxWidth = '';
   reportWindow.style.overflowY = 'hidden';
@@ -1859,7 +1863,10 @@ function fit_report_layout() {
 
   var tableWidth = Math.ceil(contentTable.getBoundingClientRect().width);
   var tableHeight = Math.ceil(contentTable.getBoundingClientRect().height);
-  var availableWidth = Math.floor(reportWindow.parentElement.getBoundingClientRect().width);
+  var availableWidth = Math.floor(Math.min(
+    reportWindow.parentElement.getBoundingClientRect().width,
+    window.innerWidth - reportWindow.getBoundingClientRect().left - 10
+  ));
   if (availableWidth <= 0) {
     return;
   }
@@ -1867,6 +1874,14 @@ function fit_report_layout() {
   var needsVerticalScroll = tableHeight > availableHeight;
   var scrollbarWidth = needsVerticalScroll ? get_vertical_scrollbar_width() : 0;
   var reportWidth = Math.min(tableWidth + scrollbarWidth, availableWidth);
+
+  if (pageLayout) {
+    var nonReportWidth = pageLayout.getBoundingClientRect().width
+      - reportWindow.parentElement.getBoundingClientRect().width;
+    var desiredWidth = Math.ceil(nonReportWidth + reportWidth);
+    var viewportWidth = Math.floor(pageLayout.parentElement.getBoundingClientRect().width);
+    pageLayout.style.width = Math.min(desiredWidth, viewportWidth) + 'px';
+  }
 
   reportWindow.style.width = reportWidth + 'px';
   reportWindow.style.maxWidth = reportWidth + 'px';

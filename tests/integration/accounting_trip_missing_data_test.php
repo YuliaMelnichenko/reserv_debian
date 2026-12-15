@@ -9,11 +9,15 @@ return function ($link) {
         return;
     }
 
-    $tripStart = $periodStart;
-    $tripStop = min(
-        $periodStop,
-        date('Y-m-d', strtotime($tripStart . ' +1 day'))
-    );
+    $tripStart = date('Y-m-d', strtotime('next friday', strtotime($periodStart . ' -1 day')));
+    $tripStop = date('Y-m-d', strtotime($tripStart . ' +3 days'));
+
+    if ($tripStop > $periodStop) {
+        return;
+    }
+
+    $saturday = date('Y-m-d', strtotime($tripStart . ' +1 day'));
+    $sunday = date('Y-m-d', strtotime($tripStart . ' +2 days'));
     integration_seed_employee($link, 301, 'Командировка');
 
     test_assert_same(
@@ -27,18 +31,43 @@ return function ($link) {
         'Business trip fixture must be created'
     );
 
+    foreach (array($saturday, $sunday) as $weekendDate) {
+        test_assert_same(
+            true,
+            db_execute(
+                $link,
+                'INSERT INTO business_trip_missing_data (USERID, TRIP_DATE, CREATED_DT) VALUES (?, ?, NOW())',
+                'is',
+                array(301, $weekendDate)
+            ),
+            'Legacy weekend reminder fixture must be created'
+        );
+    }
+    test_assert_same(
+        0,
+        get_business_trip_missing_data_count($link, 301),
+        'Legacy weekend reminders must be hidden before synchronization'
+    );
+
     $missingCount = sync_business_trip_missing_data_for_user($link, 301);
-    $expectedDates = get_days_range_inclusive($tripStart, $tripStop);
+    $expectedDates = array($tripStart, $tripStop);
     test_assert_same(
         count($expectedDates),
         $missingCount,
-        'Every business-trip day without offsite work must be flagged'
+        'Only weekday business-trip days without offsite work must be flagged'
     );
     test_assert_same(
         count($expectedDates),
         get_business_trip_missing_data_count($link, 301),
         'Missing business-trip days must be visible to the employee'
     );
+    $weekendRows = db_fetch_one(db_query(
+        $link,
+        'SELECT COUNT(*) AS CNT FROM business_trip_missing_data WHERE USERID = ? AND TRIP_DATE IN (?, ?)',
+        'iss',
+        array(301, $saturday, $sunday)
+    ));
+    test_assert_same(0, (int)$weekendRows['CNT'], 'Synchronization must remove legacy weekend reminders');
 
     test_assert_same(
         true,

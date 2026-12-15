@@ -191,6 +191,10 @@ function sync_business_trip_missing_data_for_user($link, $userID, $depthDays = 0
             max($startDate, (string)$trip['start_date']),
             min($stopDate, (string)$trip['stop_date'])
         ) as $tripDate) {
+            if (isWeekEnd($tripDate)) {
+                continue;
+            }
+
             $tripDates[$tripDate] = true;
         }
     }
@@ -330,6 +334,7 @@ function get_business_trip_missing_data_rows($link, $userID, $depthDays = 0, $pe
             . 'FROM business_trip_missing_data trip '
             . 'INNER JOIN employees employee ON employee.ID = trip.USERID AND employee.RELEVANCE = 1 '
             . 'WHERE trip.USERID = ? AND trip.TRIP_DATE >= ? AND trip.TRIP_DATE <= ? '
+            . 'AND WEEKDAY(trip.TRIP_DATE) < 5 '
             . 'ORDER BY trip.TRIP_DATE DESC',
         'iss',
         array((int)$userID, $startDate, $stopDate)
@@ -613,7 +618,8 @@ function get_accounting_errors_notification_count($link, $supervisorID)
          WHERE g.SUPERVISORID = ?
            AND TRIM(g.TYPE) = ?
            AND trip.TRIP_DATE >= ?
-           AND trip.TRIP_DATE <= ?",
+           AND trip.TRIP_DATE <= ?
+           AND WEEKDAY(trip.TRIP_DATE) < 5",
         'iiss',
         array((int)$supervisorID, 3, $startDate, $stopDate)
     );
