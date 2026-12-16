@@ -1879,6 +1879,19 @@ function fit_report_layout() {
     var nonReportWidth = pageLayout.getBoundingClientRect().width
       - reportWindow.parentElement.getBoundingClientRect().width;
     var desiredWidth = Math.ceil(nonReportWidth + reportWidth);
+    var reportControls = pageLayout.querySelector('#report_container');
+    var reportContent = reportMain.closest('.report-page-content');
+
+    if (reportControls && reportContent) {
+      var contentStyles = window.getComputedStyle(reportContent);
+      var controlsPadding = parseFloat(contentStyles.paddingLeft) + parseFloat(contentStyles.paddingRight);
+      var nonContentWidth = pageLayout.getBoundingClientRect().width
+        - reportContent.getBoundingClientRect().width;
+      desiredWidth = Math.max(desiredWidth, Math.ceil(
+        nonContentWidth + reportControls.scrollWidth + controlsPadding
+      ));
+    }
+
     var viewportWidth = Math.floor(pageLayout.parentElement.getBoundingClientRect().width);
     pageLayout.style.width = Math.min(desiredWidth, viewportWidth) + 'px';
   }

@@ -31,44 +31,76 @@ function build_overtime_daily_query($startDateTime, $stopDateTime, $employeeId =
     $pauseFilter = "$rangeSql AND a.REASON = -1 AND a.PAUSE_MODE = 1
         AND COALESCE(a.APPROVED, 0) NOT IN (-1, 99, 100, 101)
         AND DATE(a.START_DT) = DATE(a.STOP_DT)";
+
+    // Sweep interval endpoints so accepted work only credits time not already recorded in the office.
+    $workIntervalsSql = "
+        SELECT user_id, DATE(in_dt) AS work_date, in_dt AS range_start, out_dt AS range_stop,
+            1 AS is_office
+        FROM visiting WHERE $officeFilter
+        UNION ALL
+        SELECT a.USERID AS user_id, $workDateSql AS work_date,
+            GREATEST(a.START_DT, $workDateSql) AS range_start,
+            LEAST(a.STOP_DT, DATE_ADD($workDateSql, INTERVAL 1 DAY)) AS range_stop,
+            0 AS is_office
+        FROM ADD_TIME a
+        JOIN ($numbersSql) n ON n.n <= DATEDIFF(DATE(a.STOP_DT), DATE(a.START_DT))
+        WHERE $offsiteFilter
+    ";
     $sql = "
-        SELECT d.user_id, d.work_date,
-            GREATEST(0, IFNULL(v.office_hours, 0) + IFNULL(a.outside_hours, 0)
-                - IFNULL(p.pause_hours, 0)) AS total_hours,
-            IFNULL(v.office_hours, 0) AS office_hours,
-            IFNULL(a.outside_hours, 0) AS outside_hours,
+        SELECT work.user_id, work.work_date,
+            ROUND(GREATEST(0, work.office_seconds + work.outside_seconds
+                - IFNULL(lunch.lunch_seconds, 0) - IFNULL(p.pause_hours, 0) * 3600) / 3600, 2) AS total_hours,
+            ROUND(GREATEST(0, work.office_seconds - IFNULL(lunch.lunch_seconds, 0)) / 3600, 2) AS office_hours,
+            ROUND(work.outside_seconds / 3600, 2) AS outside_hours,
             IFNULL(p.pause_hours, 0) AS pause_hours
         FROM (
-            SELECT user_id, DATE(in_dt) AS work_date
-            FROM visiting WHERE $officeFilter
-            GROUP BY user_id, DATE(in_dt)
-            UNION
-            SELECT a.USERID AS user_id, $workDateSql AS work_date
-            FROM ADD_TIME a
-            JOIN ($numbersSql) n ON n.n <= DATEDIFF(DATE(a.STOP_DT), DATE(a.START_DT))
-            WHERE $offsiteFilter
-            GROUP BY a.USERID, $workDateSql
-        ) d
+            SELECT timeline.user_id, timeline.work_date,
+                SUM(CASE WHEN timeline.office_count > 0
+                    THEN TIMESTAMPDIFF(SECOND, timeline.event_point, timeline.next_point)
+                    ELSE 0 END) AS office_seconds,
+                SUM(CASE WHEN timeline.office_count = 0 AND timeline.outside_count > 0
+                    THEN TIMESTAMPDIFF(SECOND, timeline.event_point, timeline.next_point)
+                    ELSE 0 END) AS outside_seconds
+            FROM (
+                SELECT events.user_id, events.work_date, events.event_point,
+                    LEAD(events.event_point) OVER (
+                        PARTITION BY events.user_id, events.work_date ORDER BY events.event_point
+                    ) AS next_point,
+                    SUM(SUM(events.office_delta)) OVER (
+                        PARTITION BY events.user_id, events.work_date ORDER BY events.event_point
+                        ROWS UNBOUNDED PRECEDING
+                    ) AS office_count,
+                    SUM(SUM(events.outside_delta)) OVER (
+                        PARTITION BY events.user_id, events.work_date ORDER BY events.event_point
+                        ROWS UNBOUNDED PRECEDING
+                    ) AS outside_count
+                FROM (
+                    SELECT intervals.user_id, intervals.work_date,
+                        CASE WHEN endpoint.delta = 1 THEN intervals.range_start
+                            ELSE intervals.range_stop END AS event_point,
+                        CASE WHEN intervals.is_office = 1 THEN endpoint.delta ELSE 0 END AS office_delta,
+                        CASE WHEN intervals.is_office = 0 THEN endpoint.delta ELSE 0 END AS outside_delta
+                    FROM ($workIntervalsSql) intervals
+                    CROSS JOIN (SELECT 1 AS delta UNION ALL SELECT -1 AS delta) endpoint
+                    WHERE intervals.range_stop > intervals.range_start
+                ) events
+                GROUP BY events.user_id, events.work_date, events.event_point
+            ) timeline
+            WHERE timeline.next_point > timeline.event_point
+            GROUP BY timeline.user_id, timeline.work_date
+        ) work
         LEFT JOIN (
             SELECT user_id, DATE(in_dt) AS work_date,
-                ROUND(SUM(TIME_TO_SEC(TIMEDIFF(out_dt, in_dt)) - IF(
+                SUM(IF(
                     eat_start_dt IS NULL OR eat_stop_dt IS NULL
                     OR eat_start_dt = '0000-00-00 00:00:00'
                     OR eat_stop_dt = '0000-00-00 00:00:00'
                     OR eat_stop_dt <= eat_start_dt,
                     0, TIME_TO_SEC(TIMEDIFF(eat_stop_dt, eat_start_dt))
-                )) / 3600, 2) AS office_hours
+                )) AS lunch_seconds
             FROM visiting WHERE $officeFilter
             GROUP BY user_id, DATE(in_dt)
-        ) v ON v.user_id = d.user_id AND v.work_date = d.work_date
-        LEFT JOIN (
-            SELECT a.USERID AS user_id, $workDateSql AS work_date,
-                ROUND(SUM($durationSql) / 3600, 2) AS outside_hours
-            FROM ADD_TIME a
-            JOIN ($numbersSql) n ON n.n <= DATEDIFF(DATE(a.STOP_DT), DATE(a.START_DT))
-            WHERE $offsiteFilter
-            GROUP BY a.USERID, $workDateSql
-        ) a ON a.user_id = d.user_id AND a.work_date = d.work_date
+        ) lunch ON lunch.user_id = work.user_id AND lunch.work_date = work.work_date
         LEFT JOIN (
             SELECT a.USERID AS user_id, $workDateSql AS work_date,
                 ROUND(SUM($durationSql) / 3600, 2) AS pause_hours
@@ -76,13 +108,13 @@ function build_overtime_daily_query($startDateTime, $stopDateTime, $employeeId =
             JOIN ($numbersSql) n ON n.n <= DATEDIFF(DATE(a.STOP_DT), DATE(a.START_DT))
             WHERE $pauseFilter
             GROUP BY a.USERID, $workDateSql
-        ) p ON p.user_id = d.user_id AND p.work_date = d.work_date
+        ) p ON p.user_id = work.user_id AND p.work_date = work.work_date
     ";
 
     return array(
         $sql,
-        $officeTypes . $rangeTypes . $officeTypes . $rangeTypes . $rangeTypes,
-        array_merge($officeParams, $rangeParams, $officeParams, $rangeParams, $rangeParams),
+        $officeTypes . $rangeTypes . $officeTypes . $rangeTypes,
+        array_merge($officeParams, $rangeParams, $officeParams, $rangeParams),
     );
 }
 

@@ -4954,8 +4954,15 @@ h5.activ_time {
 }
 
 .report-page-content #report_container {
+  width: max-content;
   max-width: 100%;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.report-page-content #report_container > div {
+  flex: 0 0 auto;
 }
 
 .report_window_main {
@@ -5002,6 +5009,7 @@ h5.activ_time {
   .report-page-content {
     display: block;
     width: 100%;
+    box-sizing: border-box;
   }
 
   .report-page-content {

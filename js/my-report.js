@@ -6,6 +6,7 @@ function set_period() {
 
   if (reportType == 7) {
     manualBlock.style.display = 'flex';
+    schedule_report_layout();
     return;
   }
 
@@ -122,6 +123,7 @@ function show_selectors(){
   else{
     document.getElementById('manual_rep').style.display='none';
   }
+  schedule_report_layout();
 }
 
 function update_clock(){

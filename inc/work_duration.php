@@ -137,13 +137,62 @@ function get_eat_time_duration_by_times_ex(
     return get_defined_time_range_duration($eatStartTime, $currentDateTime);
 }
 
-function get_add_time_duration_by_times_ex($addTimeInfo)
+function merge_work_time_ranges($ranges)
+{
+    $validRanges = array();
+
+    foreach ($ranges as $range) {
+        if (get_defined_time_range_duration($range[0] ?? null, $range[1] ?? null) > 0) {
+            $validRanges[] = array(strtotime($range[0]), strtotime($range[1]));
+        }
+    }
+
+    usort($validRanges, function ($first, $second) {
+        return $first[0] <=> $second[0];
+    });
+    $merged = array();
+
+    foreach ($validRanges as $range) {
+        $lastIndex = count($merged) - 1;
+
+        if ($lastIndex >= 0 && $range[0] <= $merged[$lastIndex][1]) {
+            $merged[$lastIndex][1] = max($merged[$lastIndex][1], $range[1]);
+        } else {
+            $merged[] = $range;
+        }
+    }
+
+    return $merged;
+}
+
+function get_unique_work_time_duration($ranges, $excludedRanges = array())
+{
+    $mergedRanges = merge_work_time_ranges($ranges);
+    $mergedExclusions = merge_work_time_ranges($excludedRanges);
+    $duration = 0;
+
+    foreach ($mergedRanges as $range) {
+        $duration += $range[1] - $range[0];
+
+        foreach ($mergedExclusions as $excluded) {
+            if ($excluded[0] >= $range[1]) {
+                break;
+            }
+
+            $duration -= max(0, min($range[1], $excluded[1]) - max($range[0], $excluded[0]));
+        }
+    }
+
+    return $duration;
+}
+
+function get_add_time_duration_by_times_ex($addTimeInfo, $officeRanges = array())
 {
     if (!is_array($addTimeInfo)) {
         return 0;
     }
 
-    $duration = 0;
+    $ranges = array();
 
     foreach ($addTimeInfo as $entry) {
         if (
@@ -153,11 +202,11 @@ function get_add_time_duration_by_times_ex($addTimeInfo)
             && isset($entry[4])
             && (int)$entry[4] === 1
         ) {
-            $duration += get_defined_time_range_duration($entry[0] ?? null, $entry[1] ?? null);
+            $ranges[] = array($entry[0] ?? null, $entry[1] ?? null);
         }
     }
 
-    return $duration;
+    return get_unique_work_time_duration($ranges, $officeRanges);
 }
 
 function get_completed_visit_statistics(
@@ -239,7 +288,10 @@ function get_durations(
         $currentDay,
         $currentDateTime
     );
-    $addTimeDuration = get_add_time_duration_by_times_ex($addTimeInfo);
+    $officeRanges = $workDuration > 0
+        ? array(array($inTime, date('Y-m-d H:i:s', strtotime($inTime) + $workDuration)))
+        : array();
+    $addTimeDuration = get_add_time_duration_by_times_ex($addTimeInfo, $officeRanges);
     $pauseDuration = get_pause_time_duration_by_times($addTimeInfo);
     $delayDescription = 0;
     $allowedStartTimestamp = strtotime($defaultStartTime) + ((int)$allowedDelay * 60);

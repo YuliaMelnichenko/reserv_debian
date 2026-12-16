@@ -138,6 +138,57 @@ return function () {
     test_assert_same(0, $pendingDurations[2], 'Pending offsite work must not appear in the daily offsite total');
     test_assert_same(0, $pendingDurations[3], 'Pending offsite work must not appear in worked hours');
 
+    $offsiteCases = array(
+        array(array(array('17:00:00', '20:00:00', 0)), 8, 0),
+        array(array(array('17:00:00', '20:00:00', 1)), 10, 2),
+        array(array(array('19:00:00', '21:00:00', 1)), 10, 2),
+        array(array(array('10:00:00', '11:00:00', 1)), 8, 0),
+        array(array(array('17:00:00', '20:00:00', -1)), 8, 0),
+        array(array(array('17:00:00', '20:00:00', 101)), 8, 0),
+        array(array(
+            array('17:00:00', '20:00:00', 1),
+            array('17:00:00', '20:00:00', 1),
+            array('19:00:00', '21:00:00', 1),
+        ), 11, 3),
+        array(array(
+            array('07:00:00', '09:00:00', 1),
+            array('18:00:00', '20:00:00', 1),
+        ), 12, 4),
+    );
+
+    foreach ($offsiteCases as $caseIndex => $case) {
+        $entries = array();
+        foreach ($case[0] as $entry) {
+            $entries[] = array('2026-07-20 ' . $entry[0], '2026-07-20 ' . $entry[1], 1, '', $entry[2], 0, 0, 0);
+        }
+        $caseDurations = get_durations(
+            '2026-07-20 09:00:00', '2026-07-20 18:00:00',
+            '2026-07-20 13:00:00', '2026-07-20 14:00:00', $entries, 0, 0
+        );
+        test_assert_same($case[1] * 3600, $caseDurations[3], 'Worked time must add only unique accepted intervals, case ' . $caseIndex);
+        test_assert_same($case[2] * 3600, $caseDurations[2], 'Offsite credit must exclude hours already recorded in the office, case ' . $caseIndex);
+    }
+
+    test_assert_same(
+        7200,
+        get_add_time_duration_by_times_ex(array(
+            array('2026-07-20 23:00:00', '2026-07-21 01:00:00', 1, '', 1, 0, 0, 0),
+            array('2026-07-20 23:30:00', '2026-07-21 00:30:00', 1, '', 1, 0, 0, 0),
+        )),
+        'Overlapping offsite records crossing midnight must be counted only once'
+    );
+    test_assert_same(
+        7200,
+        get_unique_work_time_duration(
+            array(array('2026-07-20 08:00:00', '2026-07-20 20:00:00')),
+            array(
+                array('2026-07-20 09:00:00', '2026-07-20 18:00:00'),
+                array('2026-07-20 17:00:00', '2026-07-20 19:00:00'),
+            )
+        ),
+        'Overlapping office exclusions must not be subtracted twice'
+    );
+
     test_assert_same(
         array(0, 0, 0, 0, 0, 0),
         get_durations(

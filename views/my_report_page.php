@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
 <META NAME="Author" CONTENT="InTec">
-<link rel="stylesheet" type="text/css" href="style/main.css" />
+<link rel="stylesheet" type="text/css" href="style/main.css?v=20261216-report-layout" />
 </head>
 <body onload="show_selectors()" bgcolor="#ffffff">
 
 <script type="text/javascript" src="lib/jquery/jquery.js"></script>
 
-<script type="text/javascript" src="js/my-report.js?v=20260723"></script>
+<script type="text/javascript" src="js/my-report.js?v=20261216-report-layout"></script>
 
 <?php
 ////////////////////////////////////////////////////////
@@ -306,6 +306,6 @@ echo "</font>";
 echo "</div>";
 ?>
 
-<script type="text/javascript" src="js/tory.js?v=20260730-report-layout"></script>
+<script type="text/javascript" src="js/tory.js?v=20261216-report-layout"></script>
 </body>
 </html>

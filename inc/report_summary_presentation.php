@@ -166,7 +166,7 @@ $Val = $Val2 + $Val4 - $Val3 + $Val9;
       $Val = (int)($results[3]);
       $content .= report_summary_metric(
         $addTimeImg,
-        'Рабочее время вне офиса за указанный интервал времени',
+        'Рабочее время вне офиса за указанный интервал времени: принятое время без повторного учета совпадающих интервалов',
         format_time_d_hhmmss_pure_styled($Val)
       );
 

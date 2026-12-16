@@ -242,7 +242,12 @@ if (
             }
             else
             {
-              echo "<span class=\"current-employee-info\">".$user_defaultStartTime." >> ".$user_defaultStartTimeWithDelay." (+".$user_allowedDelay." мин.)</span>";
+              $startTimeTimestamp = strtotime($user_defaultStartTime);
+              $allowedStartTimestamp = strtotime($user_defaultStartTimeWithDelay);
+              $startTimeLabel = $startTimeTimestamp !== false ? date('H:i', $startTimeTimestamp) : $user_defaultStartTime;
+              $allowedStartLabel = $allowedStartTimestamp !== false ? date('H:i', $allowedStartTimestamp) : $user_defaultStartTimeWithDelay;
+              echo "<span class=\"current-employee-info\">" . html_escape($startTimeLabel) . " >> "
+                . html_escape($allowedStartLabel) . " (+" . (int)$user_allowedDelay . " мин.)</span>";
             }
           echo "</td>";
         echo "</tr>";
@@ -261,7 +266,8 @@ if (
             echo "<span class=\"current-employee-info\">Текущий отчетный период</span>";
           echo "</td>";
           echo "<td class=\"brd\" valign=\"middle\" align=\"center\">";
-            echo "<span class=\"current-employee-info\">".$startDTStr." - ".$stopDTStr."</span>";
+            echo "<span class=\"current-employee-info\">" . date('d.m.Y H:i:s', strtotime($startDTStr))
+              . " - " . date('d.m.Y H:i:s', strtotime($stopDTStr)) . "</span>";
           echo "</td>";
         echo "</tr>";
 

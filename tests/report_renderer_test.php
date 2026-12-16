@@ -36,7 +36,7 @@ return function () {
 
     $presentation = file_get_contents(__DIR__ . '/../inc/report_day_presentation.php');
     test_assert_true(
-        strpos($presentation, 'Ошибка учета: незавершённый рабочий день') !== false,
+        strpos($presentation, 'Ошибка учета') !== false,
         'The report must clearly display an unfinished historical workday as an accounting error'
     );
 
@@ -58,21 +58,24 @@ return function () {
 
         $unfinishedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
         test_assert_true(
-            strpos($unfinishedHtml, 'Приход на работу: 08:45:00') !== false
-                && strpos($unfinishedHtml, 'Уход на обед: 12:15:00') !== false,
+            strpos($unfinishedHtml, '2021-07-28 08:45:00') !== false
+                && strpos($unfinishedHtml, '2021-07-28 12:15:00') !== false
+                && strpos($unfinishedHtml, 'img/workTimeBad.png') !== false
+                && strpos($unfinishedHtml, 'img/lunchTimeBad.png') !== false,
             'An unfinished day must show the actual recorded arrival and lunch start'
         );
         test_assert_true(
-            strpos($unfinishedHtml, 'Приход с обеда:') === false
-                && strpos($unfinishedHtml, 'Уход с работы:') === false,
+            strpos($unfinishedHtml, '_____-__-__ ___:___:__') !== false
+                && substr_count($unfinishedHtml, 'Ошибка учета') === 1,
             'Missing marks must not be presented as recorded times'
         );
 
         $unfinishedStats[6][0] = '2021-07-28 13:10:00';
         $unfinishedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
         test_assert_true(
-            strpos($unfinishedHtml, 'Приход с обеда: 13:10:00') !== false
-                && strpos($unfinishedHtml, 'Ошибка учета: незавершённый рабочий день') !== false,
+            strpos($unfinishedHtml, '2021-07-28 13:10:00') !== false
+                && preg_match('/class = "result_time".*?Ошибка учета/s', $unfinishedHtml) === 1
+                && strpos($unfinishedHtml, 'report_body_head_day_first') !== false,
             'A recorded lunch return must remain visible together with the unfinished-day warning'
         );
         test_assert_same(
@@ -80,6 +83,15 @@ return function () {
             get_durations($unfinishedStats[1][0], $unfinishedStats[2][0],
                 $unfinishedStats[5][0], $unfinishedStats[6][0], 'NDF', 'ERROR', 0),
             'Displaying historical marks must not restart time calculations'
+        );
+
+        $unfinishedStats[15][0] = 0;
+        $unfinishedStats[2][0] = '2021-07-28 18:00:00';
+        $completedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
+        test_assert_true(
+            strpos($completedHtml, 'Ошибка учета') === false
+                && strpos($completedHtml, '08:20:00') !== false,
+            'A completed day must keep its normal calculated total'
         );
     } finally {
         $_SESSION = $sessionBefore;

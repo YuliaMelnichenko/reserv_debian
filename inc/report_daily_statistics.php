@@ -81,6 +81,8 @@ function get_stat_by_range( $startDate, $stopDate, $userID, $user_defaultStartTi
   $penaltyDates = get_penalties($daysRange, $userID);
 
   $add_time_work_dayduration = 0;
+  $offsiteRanges = array();
+  $officeRanges = array();
   $full_work_day_duration = 0;
   $eat_work_day_duration = 0;
   $pure_work_day_duration = 0;
@@ -99,7 +101,7 @@ function get_stat_by_range( $startDate, $stopDate, $userID, $user_defaultStartTi
       $clippedRange = clip_datetime_range($row1['START_DT'], $row1['STOP_DT'], $periodStart, $periodStop);
 
       if ($clippedRange !== null) {
-        $add_time_work_dayduration += $clippedRange['duration'];
+        $offsiteRanges[] = array($clippedRange['start'], $clippedRange['stop']);
       }
     }
   }
@@ -133,6 +135,8 @@ function get_stat_by_range( $startDate, $stopDate, $userID, $user_defaultStartTi
         continue;
       }
 
+      $officeRanges[] = array($row2['in_dt'], $row2['out_dt']);
+
       $date = $visitStat['date'];
       $takeIntoAccount = !isWeekEnd($date)
         ? !in_array($date, $holidays, true)
@@ -152,6 +156,8 @@ function get_stat_by_range( $startDate, $stopDate, $userID, $user_defaultStartTi
       $pure_work_day_duration += $visitStat['pure_duration'];
     }
   }
+
+  $add_time_work_dayduration = get_unique_work_time_duration($offsiteRanges, $officeRanges);
 
   return array(
     1 => $full_work_day_duration,
