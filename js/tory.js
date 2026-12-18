@@ -420,10 +420,12 @@ function set_add_time_notificationc_count(){
 }
 
 function save_changes_time(userID) {
+  var correctionDialog = document.getElementById('delay_out_time');
+  var correctionVisit = correctionDialog ? correctionDialog.querySelector('#change_visit_id') : null;
   if (document.getElementById('add_stop_time')) {
     var stopWorking = document.getElementById('add_stop_time').value;
-    var visitId = document.getElementById('change_visit_id')
-      ? document.getElementById('change_visit_id').value
+    var visitId = correctionVisit
+      ? correctionVisit.value
       : 0;
 
     if (!visitId || visitId <= 0) {
@@ -433,6 +435,10 @@ function save_changes_time(userID) {
 
     if (!stopWorking) {
       alert("Укажите дату и время ухода.");
+      return;
+    }
+
+    if (!document.getElementById('add_stop_time').reportValidity()) {
       return;
     }
 
@@ -456,8 +462,8 @@ function save_changes_time(userID) {
 
   if (document.getElementById('add_stop_eat_time')) {
     var stopEat = document.getElementById('add_stop_eat_time').value;
-    var visitIdEat = document.getElementById('change_visit_id')
-      ? document.getElementById('change_visit_id').value
+    var visitIdEat = correctionVisit
+      ? correctionVisit.value
       : 0;
 
     if (!visitIdEat || visitIdEat <= 0) {
@@ -467,6 +473,10 @@ function save_changes_time(userID) {
 
     if (!stopEat) {
       alert("Укажите дату и время окончания обеда.");
+      return;
+    }
+
+    if (!document.getElementById('add_stop_eat_time').reportValidity()) {
       return;
     }
 
@@ -1843,6 +1853,7 @@ function fit_report_layout() {
     || document.getElementById('report_window_head_single');
   var reportMain = document.getElementById('report_window_main');
   var pageLayout = reportMain ? reportMain.closest('.report-page-layout') : null;
+  var layoutTable = reportMain ? reportMain.querySelector('.report-layout-table') : null;
   var contentTable = reportWindow
     ? reportWindow.querySelector('.report-window-content-table')
     : null;
@@ -1853,6 +1864,9 @@ function fit_report_layout() {
 
   if (pageLayout) {
     pageLayout.style.width = '';
+  }
+  if (layoutTable) {
+    layoutTable.style.width = '';
   }
   reportWindow.style.width = '';
   reportWindow.style.maxWidth = '';
@@ -1874,6 +1888,9 @@ function fit_report_layout() {
   var needsVerticalScroll = tableHeight > availableHeight;
   var scrollbarWidth = needsVerticalScroll ? get_vertical_scrollbar_width() : 0;
   var reportWidth = Math.min(tableWidth + scrollbarWidth, availableWidth);
+  var layoutFrameWidth = layoutTable
+    ? layoutTable.getBoundingClientRect().width - reportWindow.parentElement.getBoundingClientRect().width
+    : 0;
 
   if (pageLayout) {
     var nonReportWidth = pageLayout.getBoundingClientRect().width
@@ -1896,6 +1913,9 @@ function fit_report_layout() {
     pageLayout.style.width = Math.min(desiredWidth, viewportWidth) + 'px';
   }
 
+  if (layoutTable) {
+    layoutTable.style.width = Math.ceil(layoutFrameWidth + reportWidth) + 'px';
+  }
   reportWindow.style.width = reportWidth + 'px';
   reportWindow.style.maxWidth = reportWidth + 'px';
   reportWindow.style.overflowY = needsVerticalScroll ? 'auto' : 'hidden';
@@ -2129,9 +2149,10 @@ function bindPhoneTooltips() {
 }
 
 document.addEventListener('keydown', function(event) {
-  if (event.code === 'Enter') {
+  var authButton = document.getElementById('auth_btn');
+  if (event.code === 'Enter' && authButton) {
     event.preventDefault();
-    document.getElementById('auth_btn').click();
+    authButton.click();
   }
 });
 

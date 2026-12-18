@@ -57,6 +57,12 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
   $isStaffLeave = 0;
   $isUnfinishedHistoricalDay = $days_day_state === "ERROR";
 
+  if ($isUnfinishedHistoricalDay) {
+    return '<td class="report_no_padding" bgcolor="#FFDDDD" valign="top" width="'
+      . (int)$cellWidth . '"><div class="report_body_head_day_first report-day-error">'
+      . '<h5 class="middleBoldRed">Ошибка учета</h5></div></td>';
+  }
+
   if ($days_leave_event == "Отпуск" || $days_leave_event == "Больничный") {
     $isStaffLeave = 1;
   }
@@ -227,10 +233,6 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
     $cellaligment = "left";
   }
 
-  if ($isUnfinishedHistoricalDay) {
-    $dayColor = "#FFDDDD";
-  }
-
 
   $workDayRange = "";
   {
@@ -261,11 +263,6 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
   else if ($isStaffLeave == 1){
     $noDataStr = $days_leave_event;
     $noDataStyle = "middleBoldGreen";
-  }
-
-  if ($isUnfinishedHistoricalDay) {
-    $noDataStr = "Ошибка учета";
-    $noDataStyle = "middleBoldRed";
   }
 
   $prefix = "";
@@ -308,9 +305,7 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
 
   $outTimeEmpty = "";
 
-  $workPureContent = $isUnfinishedHistoricalDay
-    ? '<h5 class="middleBoldRed">Ошибка учета</h5>'
-    : "<h5 class=\"bigbig\">$resultPureTimeStr ($resultPureTimePartStr)</h5>";
+  $workPureContent = "<h5 class=\"bigbig\">$resultPureTimeStr ($resultPureTimePartStr)</h5>";
 
   if ( $isThereData == 1 )
   {

@@ -25,6 +25,11 @@ return function () {
     $fallback = get_report_user_context($usersInfo, 0);
     test_assert_same('NDF', $fallback['default_start_time'], 'A missing start time must keep the legacy fallback');
     test_assert_same(0, $fallback['allowed_delay'], 'A missing delay allowance must keep the legacy fallback');
+    test_assert_same(
+        array(array(), array()),
+        get_report_body_row_contents(array(0 => array(), 1 => array(), 7 => array())),
+        'A report without active employees must render safely'
+    );
 
     $statistics = file_get_contents(__DIR__ . '/../inc/report_period_statistics.php');
     test_assert_true(
@@ -58,25 +63,24 @@ return function () {
 
         $unfinishedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
         test_assert_true(
-            strpos($unfinishedHtml, '2021-07-28 08:45:00') !== false
-                && strpos($unfinishedHtml, '2021-07-28 12:15:00') !== false
-                && strpos($unfinishedHtml, 'img/workTimeBad.png') !== false
-                && strpos($unfinishedHtml, 'img/lunchTimeBad.png') !== false,
-            'An unfinished day must show the actual recorded arrival and lunch start'
+            strpos($unfinishedHtml, 'bgcolor="#FFDDDD"') !== false
+                && strpos($unfinishedHtml, 'Ошибка учета') !== false
+                && strpos($unfinishedHtml, '<img') === false
+                && strpos($unfinishedHtml, '08:45:00') === false,
+            'An unfinished day must show only its accounting-error label and colored background'
         );
         test_assert_true(
-            strpos($unfinishedHtml, '_____-__-__ ___:___:__') !== false
-                && substr_count($unfinishedHtml, 'Ошибка учета') === 1,
-            'Missing marks must not be presented as recorded times'
+            substr_count($unfinishedHtml, 'Ошибка учета') === 1,
+            'An unfinished day must have a single error label'
         );
 
         $unfinishedStats[6][0] = '2021-07-28 13:10:00';
         $unfinishedHtml = get_cell_content_by_stat($unfinishedStats, 0, 165, 18, '09:00:00', 30);
         test_assert_true(
-            strpos($unfinishedHtml, '2021-07-28 13:10:00') !== false
-                && preg_match('/class = "result_time".*?Ошибка учета/s', $unfinishedHtml) === 1
+            strpos($unfinishedHtml, '13:10:00') === false
+                && strpos($unfinishedHtml, 'Ошибка учета') !== false
                 && strpos($unfinishedHtml, 'report_body_head_day_first') !== false,
-            'A recorded lunch return must remain visible together with the unfinished-day warning'
+            'Completing lunch must keep the day marked as incomplete until departure is entered'
         );
         test_assert_same(
             array(0, 0, 0, 0, 0, 0),

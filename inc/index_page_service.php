@@ -160,7 +160,7 @@ function index_fetch_presence_rows($link)
     db_set_charset($link, 'utf8');
     $bossRows = db_fetch_all(db_query(
         $link,
-        "SELECT id, firstname, surname, lastname, DATE_FORMAT(birthday, '%m-%d') AS birthday_month_day
+        "SELECT id, firstname, surname, lastname, email, DATE_FORMAT(birthday, '%m-%d') AS birthday_month_day
          FROM employees
          WHERE id IN (400, 500, 501)"
     ));
@@ -183,7 +183,7 @@ function index_fetch_presence_rows($link)
             '',
             $boss['id'],
             $boss['birthday_month_day'],
-            '',
+            $boss['email'],
             0,
         );
     }

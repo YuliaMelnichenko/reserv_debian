@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
 <META NAME="Author" CONTENT="InTec">
-<link rel="stylesheet" type="text/css" href="style/main.css?v=20261216-report-layout" />
+<link rel="stylesheet" type="text/css" href="style/main.css?v=20261218-report" />
 </head>
 <body onload="show_selectors()" bgcolor="#ffffff">
 
@@ -306,6 +306,6 @@ echo "</table>";
 echo "</div>";
 ?>
 
-<script type="text/javascript" src="js/tory.js?v=20261216-report-layout"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-report-layout"></script>
 </body>
 </html>

@@ -297,7 +297,8 @@ function close_add_sport_time()
 }
 
 function enter_out_time(){
-  $.post('ajax/get_out_time.php', RetSWT1);
+  var visitField = document.querySelector('#time_registration_div #change_visit_id');
+  $.post('ajax/get_out_time.php', { visit_id: visitField ? visitField.value : 0 }, RetSWT1);
   function RetSWT1(dat1) {
     if ( document.getElementById('delay_out_time') ){
       document.getElementById('delay_out_time').innerHTML=dat1;
@@ -308,7 +309,8 @@ function enter_out_time(){
 
 function enter_stop_eat_time()
 {
-  $.post('ajax/get_eat_stop.php', RetSWT1);
+  var visitField = document.querySelector('#time_registration_div #change_visit_id');
+  $.post('ajax/get_eat_stop.php', { visit_id: visitField ? visitField.value : 0 }, RetSWT1);
   function RetSWT1(dat1)
   {
     if ( document.getElementById('delay_out_time') )

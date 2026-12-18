@@ -1,14 +1,15 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <script type="text/javascript" src="lib/jquery/jquery.js"></script>
-<script type="text/javascript" src="js/tory.js?v=20260729-pause-guard"></script>
-<script type="text/javascript" src="js/index-page.js?v=20260729-lunch-refresh"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-correction"></script>
+<script type="text/javascript" src="js/index-page.js?v=20261218-presence"></script>
+<script type="text/javascript" src="js/presence-controls.js?v=20261218"></script>
 
 <?php
 echo "<html lang=\"en\">";
 echo "<head>";
 echo "<title>Система учета времени присутствия сотрудников ООО НПФ &quot;ТОРИ&quot;</title>";
 echo "<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">";
-echo "<link rel=\"stylesheet\" href=\"style/main.css\">";
+echo "<link rel=\"stylesheet\" href=\"style/main.css?v=20261218-presence\">";
 echo "</head>";
 echo "<body onload=\"check_day_change();\" bgcolor=\"#ffffff\" >";
 
@@ -312,8 +313,10 @@ if (
     echo "<td bgcolor=\"#ffffff\" valign=\"top\" align=\"left\" width = 10>";
     echo "</td>";
 
-    echo "<td bgcolor=\"$bg_style\" bordercolor=\"#888888\" valign=\"top\" align=\"left\" width = 250>";
-    echo "<h5 class=\"dark0\"><br>/присутствие сотрудников<br><br></h5>";
+    echo "<td class=\"presence-panel\" id=\"presence_panel\" bgcolor=\"$bg_style\" bordercolor=\"#888888\" valign=\"top\" align=\"left\" width = 250>";
+    echo '<div class="presence-heading"><h5 class="dark0 presence-title">/присутствие сотрудников</h5>';
+    echo '<button type="button" class="presence-toggle" id="presence_toggle" aria-controls="employee_activity" aria-expanded="true" title="Скрыть присутствие сотрудников" aria-label="Скрыть присутствие сотрудников">';
+    echo '<img src="img/presence-hide.svg" alt="" width="18" height="18"></button></div>';
     echo "<div id=\"employee_activity\">";
 
     $employee_arr = index_fetch_presence_rows($link);
@@ -350,7 +353,14 @@ if (
       $email = $employee_arr[$i][11];
 
       echo "<div class=\"activity\">";
-      echo "<h5 class=\"activ_text\" data-phone-tooltip=\"u" . (int) $personal_id . "-contacts\">" . html_escape($name) . "</h5>";
+      echo "<h5 class=\"activ_text\" data-phone-tooltip=\"u" . (int) $personal_id . "-contacts\">";
+      if (trim((string)$email) !== '') {
+        echo '<button type="button" class="presence-employee-name" data-copy-email="'
+          . html_escape(trim((string)$email)) . '" title="Скопировать эл. почту">' . html_escape($name) . '</button>';
+      } else {
+        echo html_escape($name);
+      }
+      echo '</h5>';
 
       if ($dat_in == "") {
         echo "";

@@ -16,6 +16,10 @@ function get_report_user_context($usersInfo, $userNum)
 
 function get_report_body_row_contents($usersInfo)
 {
+  if (empty($usersInfo[1]) || empty($usersInfo[7][0][0])) {
+    return array(array(), array());
+  }
+
   include_once dirname(__DIR__) . "/funcs.php";
 
   $currentDateArr = get_current_datetime_in_timezone();

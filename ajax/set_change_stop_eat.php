@@ -30,11 +30,12 @@ if ($newStopEatTime === null) {
 
 include_once __DIR__ . "/../php_tori/connect.php";
 include_once __DIR__ . "/../funcs.php";
+require_once __DIR__ . '/../inc/workday_correction.php';
 
 db_set_charset($link, "utf8");
 
 $query = db_query($link, "
-  SELECT ID, in_dt, eat_start_dt, eat_stop_dt
+  SELECT ID, in_dt, eat_start_dt, eat_stop_dt, out_dt
   FROM visiting
   WHERE ID = ?
     AND user_id = ?
@@ -70,6 +71,12 @@ if (strtotime($newStopEatTime) <= strtotime($eatStartDT)) {
   exit;
 }
 
+$outDT = normalize_datetime_value($row['out_dt'] ?? null);
+if ($outDT !== null && strtotime($newStopEatTime) >= strtotime($outDT)) {
+  echo 'Ошибка: время прихода с обеда должно быть раньше времени ухода с работы';
+  exit;
+}
+
 $currentStartDT = isset($_SESSION['ss_startDTStr'])
   ? $_SESSION['ss_startDTStr']
   : date('Y-m-d 00:00:00');
@@ -79,14 +86,15 @@ if (strtotime($newStopEatTime) >= strtotime($currentStartDT)) {
   exit;
 }
 
+$nextState = workday_correction_lunch_return_state($row);
 $res = db_execute($link, "
   UPDATE visiting
   SET eat_stop_dt = ?,
-      state = 4,
+      state = ?,
       changes = 1
   WHERE ID = ?
     AND user_id = ?
-", 'sii', array($newStopEatTime, $visitID, $userID));
+", 'siii', array($newStopEatTime, $nextState, $visitID, $userID));
 
 if (!$res) {
   ajax_database_error($link, __FILE__ . ':' . __LINE__);

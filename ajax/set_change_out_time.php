@@ -30,11 +30,12 @@ if ($newOutTime === null) {
 
 include_once __DIR__ . "/../php_tori/connect.php";
 include_once __DIR__ . "/../funcs.php";
+require_once __DIR__ . '/../inc/workday_correction.php';
 
 db_set_charset($link, "utf8");
 
 $query = db_query($link, "
-  SELECT ID, in_dt, state
+  SELECT ID, in_dt, eat_start_dt, eat_stop_dt, state
   FROM visiting
   WHERE ID = ?
     AND user_id = ?
@@ -53,6 +54,12 @@ if (db_num_rows($query) == 0) {
 
 $row = db_fetch_one($query);
 $inDT = $row["in_dt"];
+
+$departureError = workday_correction_departure_error($row, $newOutTime);
+if ($departureError !== null) {
+  echo 'Ошибка: ' . $departureError;
+  exit;
+}
 
 if (strtotime($newOutTime) <= strtotime($inDT)) {
   echo "Ошибка: время ухода должно быть больше времени прихода";

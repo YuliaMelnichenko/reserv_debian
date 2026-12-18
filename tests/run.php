@@ -42,6 +42,7 @@ $testFiles = array(
     __DIR__ . '/staff_leave_norm_test.php',
     __DIR__ . '/time_format_test.php',
     __DIR__ . '/work_duration_test.php',
+    __DIR__ . '/workday_correction_test.php',
     __DIR__ . '/workday_period_test.php',
     __DIR__ . '/workday_registration_test.php',
     __DIR__ . '/workday_state_test.php',

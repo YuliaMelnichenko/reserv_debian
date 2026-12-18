@@ -47,9 +47,9 @@ function get_sv_name_by_userid($user_id)
     return $row['SURNAME'] . ' ' . $row['FIRSTNAME'] . ' ' . $row['LASTNAME'];
 }
 
-function get_group_user_info_by_svID_for_report_ex($svID)
+function get_group_user_info_by_svID_for_report_ex($svID, $link = null)
 {
-    $link = project_database_connect();
+    $link = $link ?? project_database_connect();
 
     $userIDs = array();
     db_set_charset($link, 'utf8');
@@ -60,20 +60,20 @@ function get_group_user_info_by_svID_for_report_ex($svID)
             if ($svID != -1) {
                 $query0 = db_query(
                     $link,
-                    'SELECT USERID FROM GROUPS WHERE SUPERVISORID = ? AND (TYPE = 0 OR TYPE = -1) GROUP BY USERID',
+                    'SELECT USERID FROM `GROUPS` WHERE SUPERVISORID = ? AND (TYPE = 0 OR TYPE = -1) GROUP BY USERID',
                     'i',
                     array((int)$svID)
                 );
             }
             else {
-                $query0 = db_query($link, 'SELECT USERID FROM GROUPS WHERE TYPE = 0 OR TYPE = -1 GROUP BY USERID');
+                $query0 = db_query($link, 'SELECT USERID FROM `GROUPS` WHERE TYPE = 0 OR TYPE = -1 GROUP BY USERID');
             }
         }
         else {
             if ($svID != -1) {
                 $query0 = db_query(
                     $link,
-                    'SELECT e.id FROM GROUPS g INNER JOIN employees e ON g.USERID = e.id '
+                    'SELECT e.ID AS id FROM `GROUPS` g INNER JOIN employees e ON g.USERID = e.id '
                         . 'WHERE g.SUPERVISORID = ? AND (g.TYPE = 0 OR g.TYPE = -1) ORDER BY e.surname',
                     'i',
                     array((int)$svID)
@@ -82,7 +82,7 @@ function get_group_user_info_by_svID_for_report_ex($svID)
             else {
                 $query0 = db_query(
                     $link,
-                    'SELECT e.id FROM GROUPS g INNER JOIN employees e ON g.USERID = e.id '
+                    'SELECT e.ID AS id FROM `GROUPS` g INNER JOIN employees e ON g.USERID = e.id '
                         . 'WHERE g.TYPE = 0 OR g.TYPE = -1 ORDER BY e.surname'
                 );
             }
@@ -117,11 +117,12 @@ function get_group_user_info_by_svID_for_report_ex($svID)
     $usersRate = array();
     $usersFIO = array();
     $usersNameParts = array();
+    $activeUserIDs = array();
 
     foreach ($newUserIDs as $userID) {
         $query = db_query(
             $link,
-            'SELECT rate, firstname, lastname, surname FROM employees WHERE ID = ?',
+            'SELECT rate, firstname, lastname, surname FROM employees WHERE ID = ? AND RELEVANCE = 1',
             'i',
             array((int)$userID)
         );
@@ -140,6 +141,7 @@ function get_group_user_info_by_svID_for_report_ex($svID)
         $surname = isset($row['surname']) ? $row['surname'] : '';
         $firstname = isset($row['firstname']) ? $row['firstname'] : '';
         $lastname = isset($row['lastname']) ? $row['lastname'] : '';
+        $activeUserIDs[] = (int)$userID;
         $usersRate[] = $row['rate'];
         $usersFIO[] = trim($surname . ' ' . $firstname . ' ' . $lastname);
         $usersNameParts[] = array(
@@ -150,7 +152,7 @@ function get_group_user_info_by_svID_for_report_ex($svID)
     }
 
     return array(
-        0 => $newUserIDs,
+        0 => $activeUserIDs,
         1 => $usersFIO,
         2 => $usersRate,
         8 => $usersNameParts,
