@@ -171,10 +171,10 @@ function scheduleStaffLeavesLayout() {
                 const actionsCell = showActions
                     ? `
                         <button id="btn_red" onclick="editLeave(${row.id})" title="Редактировать">
-                            <img src="img/red2.png" alt="Редактировать" width="20" height="20">
+                            <img src="img/vector/red2.png.svg" alt="Редактировать" width="20" height="20">
                         </button>
                         <button id="btn_delete_leave" onclick="confirmDelete(${row.id})" title="Удалить">
-                            <img src="img/delete.png" alt="Удалить" width="20" height="20">
+                            <img src="img/vector/delete.png.svg" alt="Удалить" width="20" height="20">
                         </button>
                     `
                     : '';

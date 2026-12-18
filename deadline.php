@@ -6,7 +6,7 @@ require_once __DIR__ . '/inc/deadline_page_service.php';
 
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <script type="text/javascript" src="lib/jquery/jquery.js"></script>
-<script type="text/javascript" src="js/tory.js?v=20260729-pause-guard"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" charset="utf-8"> 
 
 check_pause_state();
@@ -431,9 +431,9 @@ auth();
           echo "<tr>";
             echo "<td bgcolor=\"#ddeeff\" bordercolor=\"#888888\" valign=\"center\" align=\"left\" width = 510 height = 16>";
                 echo "<font size=\"3\" color=\"#000000\" face=\"Arial\">Краткая статистика за текущий и предыдущие месяцы ($monthCnt) ";
-		echo "<img src=\"img/plus.bmp\" onclick=\"st_month_inc();\" />";
-		echo "<img src=\"img/minus.bmp\" onclick=\"st_month_dec();\" />";
-		echo "<img src=\"img/dva.bmp\" onclick=\"st_month_def();\" />";
+		echo "<img src=\"img/vector/plus.bmp.svg\" onclick=\"st_month_inc();\" />";
+		echo "<img src=\"img/vector/minus.bmp.svg\" onclick=\"st_month_dec();\" />";
+		echo "<img src=\"img/vector/dva.bmp.svg\" onclick=\"st_month_def();\" />";
                 echo "</font>";
 	    echo "</td>";                                          
 	  echo "</tr>";

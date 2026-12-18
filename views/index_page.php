@@ -1,6 +1,6 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <script type="text/javascript" src="lib/jquery/jquery.js"></script>
-<script type="text/javascript" src="js/tory.js?v=20261218-correction"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" src="js/index-page.js?v=20261218-presence"></script>
 <script type="text/javascript" src="js/presence-controls.js?v=20261218"></script>
 
@@ -192,7 +192,7 @@ if (
       $width11 = 320;
       $width22 = $width00 - $width11;
       $employeeAccountingErrorIcon = get_accounting_errors_count($link, (int)$user_id) > 0
-        ? "<img class=\"accounting-error-attention\" src=\"img/attention.png\" title=\"Есть ошибки учета времени\" alt=\"Ошибки учета\">"
+        ? "<img class=\"accounting-error-attention\" src=\"img/vector/attention.png.svg\" title=\"Есть ошибки учета времени\" alt=\"Ошибки учета\">"
         : "";
 
       echo "<table>";
@@ -376,7 +376,7 @@ if (
 
       if (!in_array($personal_id, [400, 500, 501])) {
         if (!empty($birth) && $birth == date('m-d')) {
-          echo "<img class=\"presence-inline-icon\" title=\"C днем рождения!\" src=\"img/birthday.png\">";
+          echo "<img class=\"presence-inline-icon\" title=\"C днем рождения!\" src=\"img/vector/birthday.png.svg\">";
         }
       }
 
@@ -394,7 +394,7 @@ if (
             if ($today >= $start && $today <= $stop) {
               $daysToEnd = getDaysLeft($stop, $today);
               $tooltip = "До конца отпуска осталось: $daysToEnd " . getDayWord($daysToEnd) . "\nОтпуск: " . date("d.m.Y", strtotime($start)) . " - " . date("d.m.Y", strtotime($stop));
-              echo "<img class=\"employee-event-icon\" src=\"img/vacation.png\" title=\"$tooltip\">";
+              echo "<img class=\"employee-event-icon\" src=\"img/vector/vacation.png.svg\" title=\"$tooltip\">";
             } elseif ($today < $start) {
                 $daysLeft = getWorkingDaysUntil($today, $start, $holidayDates);
 
@@ -414,7 +414,7 @@ if (
             if ($today >= $start && $today <= $stop) {
               $daysToEnd = getDaysLeft($stop, $today);
               $tooltip = "До конца командировки осталось: $daysToEnd" . getDayWord($daysToEnd) . "\nКомандировка: " . date("d.m.Y", strtotime($start)) . " - " . date("d.m.Y", strtotime($stop));
-              echo "<img class=\"employee-event-icon\" src=\"img/business_trip.png\" title=\"$tooltip\">";
+              echo "<img class=\"employee-event-icon\" src=\"img/vector/business_trip.png.svg\" title=\"$tooltip\">";
             } elseif ($today < $start) {
               $daysLeft = getWorkingDaysUntil($today, $start, $holidayDates);
 
@@ -430,7 +430,7 @@ if (
             if ($today >= $start && $today <= $stop) {
               $daysToEnd = getDaysLeft($stop, $today);
               $tooltip = "До конца больничного осталось: $daysToEnd " . getDayWord($daysToEnd) . ". \nБольничный: " . date("d.m.Y", strtotime($start)) . " - " . date("d.m.Y", strtotime($stop));
-              echo "<img class=\"employee-event-icon\" src=\"img/sick.png\" title=\"$tooltip\">";
+              echo "<img class=\"employee-event-icon\" src=\"img/vector/sick.png.svg\" title=\"$tooltip\">";
             }
           }
         }
@@ -489,9 +489,9 @@ if (
           echo "<tr>";
             echo "<td bgcolor=\"#ddeeff\" bordercolor=\"#888888\" valign=\"center\" align=\"left\" width = 510 height = 16>";
                 echo "<font size=\"3\" color=\"#000000\" face=\"Arial\">Краткая статистика за текущий и предыдущие месяцы ($monthCnt) ";
-		echo "<img src=\"img/plus.bmp\" onclick=\"st_month_inc();\" />";
-		echo "<img src=\"img/minus.bmp\" onclick=\"st_month_dec();\" />";
-		echo "<img src=\"img/dva.bmp\" onclick=\"st_month_def();\" />";
+		echo "<img src=\"img/vector/plus.bmp.svg\" onclick=\"st_month_inc();\" />";
+		echo "<img src=\"img/vector/minus.bmp.svg\" onclick=\"st_month_dec();\" />";
+		echo "<img src=\"img/vector/dva.bmp.svg\" onclick=\"st_month_def();\" />";
                 echo "</font>";
 	    echo "</td>";
 	  echo "</tr>";

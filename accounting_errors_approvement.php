@@ -67,7 +67,7 @@ echo "<table class=\"accounting-errors-page-table\">";
           echo "</tr>";
 
           $color = "#ddffff";
-          $img = "go1.png";
+          $img = "vector/go1.png.svg";
           $rowCount = 0;
 
           $supervisedUsers = get_accounting_errors_supervised_users($link, $userID_);
@@ -134,11 +134,11 @@ echo "<table class=\"accounting-errors-page-table\">";
 
               if ($color == "#ddffff") {
                 $color = "#ffffff";
-                $img = "go2.png";
+                $img = "vector/go2.png.svg";
               }
               else {
                 $color = "#ddffff";
-                $img = "go1.png";
+                $img = "vector/go1.png.svg";
               }
             }
 
@@ -159,7 +159,7 @@ echo "</table>";
 echo "</div>";
 ?>
 
-<script type="text/javascript" src="js/tory.js?v=20261008-journal-filter"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" charset="utf-8">
 
 function update_clock(){

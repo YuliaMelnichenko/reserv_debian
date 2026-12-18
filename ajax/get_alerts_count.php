@@ -11,7 +11,7 @@ $userID_ = $_SESSION['ss_id'];
 
 $stats = $_SESSION['ss_fails_stat'];
 
-$img = "go1.png";
+$img = "vector/go1.png.svg";
 
 for( $idx = 0; $idx < count( $stats[0] ); $idx ++ )
 {

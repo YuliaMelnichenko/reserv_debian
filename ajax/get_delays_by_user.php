@@ -96,8 +96,8 @@ echo "<table id=\"delay_approvement_table\" border=0>";
           $bgcolor1 = "#FFAAAA";
         }
 
-        $accBtnImg = "accept_small.bmp";
-        $refBtnImg = "refuse_small.bmp";
+        $accBtnImg = "vector/accept_small.bmp.svg";
+        $refBtnImg = "vector/refuse_small.bmp.svg";
         $delRestore = "1";
         $content1 = journal_status_label("на рассмотрении");
 
@@ -105,21 +105,21 @@ echo "<table id=\"delay_approvement_table\" border=0>";
           $content1 = journal_status_label("принято");
           $bgcolor = "#AAFFAA";
           $accBtnDisabled = "disabled";
-          $accBtnImg = "acceptDis_small.bmp";
+          $accBtnImg = "vector/acceptDis_small.bmp.svg";
         }
         else if ($delayTime['status'] === -1) {
           $content1 = journal_status_label("отклонено");
           $bgcolor = "#FFAAAA";
           $refBtnDisabled = "disabled";
-          $refBtnImg = "refuseDis_small.bmp";
+          $refBtnImg = "vector/refuseDis_small.bmp.svg";
         }
         else if (in_array($delayTime['status'], array(99, 100, 101), true)) {
           $content1 = journal_status_label("отклонено", "big");
           $bgcolor = "#DDDDDD";
           $accBtnDisabled = "disabled";
           $refBtnDisabled = "disabled";
-          $accBtnImg = "acceptDis_small.bmp";
-          $refBtnImg = "refuseDis_small.bmp";
+          $accBtnImg = "vector/acceptDis_small.bmp.svg";
+          $refBtnImg = "vector/refuseDis_small.bmp.svg";
           $delRestore = "0";
         }
 
@@ -161,12 +161,12 @@ echo "<table id=\"delay_approvement_table\" border=0>";
                 echo "<td class=\"nopadding_s\" valign=\"middle\" align=\"center\" border=0>";
                   if ($delRestore === "1") {
                     echo "<button class=\"journal-icon-button\" onclick=\"mark_as_deleted_delay_for_user(" . $delayTime['id'] . ");\">";
-                      echo "<img title=\"Удалить\" src=\"img/delete_small.bmp\">";
+                      echo "<img title=\"Удалить\" src=\"img/vector/delete_small.bmp.svg\">";
                     echo "</button>";
                   }
                   else {
                     echo "<button class=\"journal-icon-button\" onclick=\"mark_as_undeleted_delay_for_user(" . $delayTime['id'] . ");\">";
-                      echo "<img title=\"Восстановить\" src=\"img/restore_small.bmp\">";
+                      echo "<img title=\"Восстановить\" src=\"img/vector/restore_small.bmp.svg\">";
                     echo "</button>";
                   }
                 echo "</td>";

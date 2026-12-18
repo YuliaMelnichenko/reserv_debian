@@ -75,7 +75,7 @@ echo "<h5 class=\"dark\"><br>/Выгрузка сотрудников по пе�
 </div>
 
 <script type="text/javascript" src="lib/jquery/jquery.js"></script>
-<script type="text/javascript" src="js/tory.js?v=20260709"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" src="js/work-overtime.js?v=20260723"></script>
 
 <?php

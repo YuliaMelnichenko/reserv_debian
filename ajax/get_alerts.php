@@ -28,7 +28,7 @@ function get_postfix( $newType, &$startMode, &$messStr ){
 
 $stats = $_SESSION['ss_fails_stat'];
 
-$img = "go1.png";
+$img = "vector/go1.png.svg";
 
 for( $idx = 0; $idx < count( $stats[0] ); $idx ++ ){
   $date = $stats[0][$idx];
@@ -124,7 +124,7 @@ else{
     echo "<td class=\"nopadding_s\" valign=\"middle\" align=\"left\">"."<h5 class=\"middle\">$date</h5>"."</td>";
     echo "<td class=\"nopadding_s\" valign=\"middle\" align=\"left\"><h5 class=\"middle\">" . html_escape($comments) . "</h5></td>";
     echo "<td class=\"nopadding_s\" valign=\"middle\" align=\"center\">";
-      echo "<button id=\"explBtn\" class=\"journal-cell-icon-button\" title=\"Отметить как просмотренное\" onclick=\"set_alert_viewed($id);\"><img src=\"img/closeSmall.png\" alt=\"\"></button>";
+      echo "<button id=\"explBtn\" class=\"journal-cell-icon-button\" title=\"Отметить как просмотренное\" onclick=\"set_alert_viewed($id);\"><img src=\"img/vector/closeSmall.png.svg\" alt=\"\"></button>";
     echo "</td>";
     echo "</tr>";
   }

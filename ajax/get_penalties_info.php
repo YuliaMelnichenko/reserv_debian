@@ -41,7 +41,7 @@ else
         echo "<h5 class=\"big\">Опоздания</h5>";
       echo "</td>";
       echo "<td valign=\"middle\" align=\"right\" width = 255>";
-        echo "<img onclick=\"close_penalties_list();\" src=\"img/close.png\">";
+        echo "<img onclick=\"close_penalties_list();\" src=\"img/vector/close.png.svg\">";
       echo "</td>";
     echo "</tr>";
   echo "</table>";
@@ -90,8 +90,8 @@ else
     $superUserName = get_superuser_name_by_id( $AcceptorID );
     $superUserReply = $delayRet[5];
 
-    $addMsg1 = " <img title=\"Решение принял: $superUserName\" src=\"img/superuser.png\">";
-    $addMsg2 = " <img title=\"Комментарий: $superUserReply\" src=\"img/delaySUExpl2.png\">";
+    $addMsg1 = " <img title=\"Решение принял: $superUserName\" src=\"img/vector/superuser.png.svg\">";
+    $addMsg2 = " <img title=\"Комментарий: $superUserReply\" src=\"img/vector/delaySUExpl2.png.svg\">";
 
     if ( $status == -1 OR $status == 1 )
     {

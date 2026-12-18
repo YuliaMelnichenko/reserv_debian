@@ -20,7 +20,7 @@ echo "</head>";
 ?>
 
 <script type="text/javascript" src="lib/jquery/jquery.js"></script> 
-<script type="text/javascript" src="js/tory.js?v=20260709"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" charset="utf-8"> 
 
 var toriCsrfToken = <?php echo json_encode(csrf_ensure_token()); ?>;

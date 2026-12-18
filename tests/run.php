@@ -40,6 +40,7 @@ $testFiles = array(
     __DIR__ . '/request_input_test.php',
     __DIR__ . '/staff_leaves_test.php',
     __DIR__ . '/staff_leave_norm_test.php',
+    __DIR__ . '/svg_icons_test.php',
     __DIR__ . '/time_format_test.php',
     __DIR__ . '/work_duration_test.php',
     __DIR__ . '/workday_correction_test.php',

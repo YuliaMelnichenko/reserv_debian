@@ -125,7 +125,7 @@ echo "<table class=\"accounting-errors-page-table\">";
                         if ($status == 0 || $status == 1 || $status == 3) {
                             $commentAttr = htmlspecialchars((string)$comment, ENT_QUOTES, 'UTF-8');
                             echo "<button class=\"journal-cell-icon-button\" title=\"Внести комментарий\" data-comment=\"$commentAttr\" onclick=\"openAccountingErrorCommentWindow($errorID, '$dateView', this.dataset.comment);\">";
-                                echo "<img src=\"img/red.png\" onerror=\"this.src='img/pen.png';\" alt=\"Комментарий\">";
+                                echo "<img src=\"img/vector/red.png.svg\" alt=\"Комментарий\">";
                             echo "</button>";
                         }
                         else {
@@ -203,7 +203,7 @@ echo "</div>";
   </div>
 </div>
 
-<script type="text/javascript" src="js/tory.js?v=20260729-layout"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" charset="utf-8">
 
 function openAccountingErrorCommentWindow(errorID, errorDate, comment) {

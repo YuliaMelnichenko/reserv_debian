@@ -32,7 +32,7 @@ while($row = db_fetch_one($query)){
         
     $content .= "<div id=\"textarea_schedule\">";
     $content .= "<textarea class=\"schedule\" cols=\"33\" rows=\"2\">" . html_escape("$date_train $start_time $stop_time") . "</textarea>";
-    $content .= "<button id=\"delete_button_schd\" onclick=\"delete_gym_schedule(" . html_escape(js_encode($date_train)) . ", " . html_escape(js_encode($start_time)) . ", " . html_escape(js_encode($stop_time)) . ");\"><img src=\"img/delete_small.bmp\" alt=\"\"></button>";
+    $content .= "<button id=\"delete_button_schd\" onclick=\"delete_gym_schedule(" . html_escape(js_encode($date_train)) . ", " . html_escape(js_encode($start_time)) . ", " . html_escape(js_encode($stop_time)) . ");\"><img src=\"img/vector/delete_small.bmp.svg\" alt=\"\"></button>";
     $content .= "</div>";
 }
   $content .= "</div>";

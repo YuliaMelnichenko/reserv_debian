@@ -115,29 +115,29 @@ function get_results_cell_content_by_stat( $stats, $index, $cellWidth, $userID, 
       if ( $results[2] < $results[6]  )
       {
 	$resultColor = "#FFDDDD";
-        $timeSpendImg = "img/workTimeBad.png";
-        $lunchImg = "img/lunchTimeBad.png";
-        $addTimeImg = "img/AddworkTimeBad.png";
-        $pauseTimeImg = "img/PauseTimeBad.png";
-        $addTimeListImg = "img/AddworkTimeListBad.png";
-        $penaltyImg = "img/PenaltyBad.png";
-        $overloadImg = "img/OverloadgBad.png";
+        $timeSpendImg = "img/vector/workTimeBad.png.svg";
+        $lunchImg = "img/vector/lunchTimeBad.png.svg";
+        $addTimeImg = "img/vector/AddworkTimeBad.png.svg";
+        $pauseTimeImg = "img/vector/PauseTimeBad.png.svg";
+        $addTimeListImg = "img/vector/AddworkTimeListBad.png.svg";
+        $penaltyImg = "img/vector/PenaltyBad.png.svg";
+        $overloadImg = "img/vector/OverloadgBad.png.svg";
         $overloadTitle = "недоработка до нормы за указанный интервал времени";
-        $normImg = "img/NormBad.png";
+        $normImg = "img/vector/NormBad.png.svg";
         $overloadAbsolute = $results[6] - $results[2];
       }
       else
       {
 	$resultColor = "#DDFFDD";
-        $timeSpendImg = "img/workTimeGood.png";
-        $lunchImg = "img/lunchTimeGood.png";
-        $addTimeImg = "img/AddworkTimeGood.png";
-        $pauseTimeImg = "img/PauseTimeGood.png";
-        $addTimeListImg = "img/AddworkTimeListGood.png";
-        $penaltyImg = "img/PenaltyGood.png";
-        $overloadImg = "img/OverloadGood.png";
+        $timeSpendImg = "img/vector/workTimeGood.png.svg";
+        $lunchImg = "img/vector/lunchTimeGood.png.svg";
+        $addTimeImg = "img/vector/AddworkTimeGood.png.svg";
+        $pauseTimeImg = "img/vector/PauseTimeGood.png.svg";
+        $addTimeListImg = "img/vector/AddworkTimeListGood.png.svg";
+        $penaltyImg = "img/vector/PenaltyGood.png.svg";
+        $overloadImg = "img/vector/OverloadGood.png.svg";
         $overloadTitle = "переработка сверх нормы за указанный интервал времени";
-        $normImg = "img/NormGood.png";
+        $normImg = "img/vector/NormGood.png.svg";
         $overloadAbsolute = $results[2] - $results[6];
       }
 

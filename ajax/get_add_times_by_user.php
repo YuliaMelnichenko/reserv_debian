@@ -133,8 +133,8 @@ echo "<table id=\"add_time_approvement_table\" border=0>";
         $accBtnDisabled = "";
         $refBtnDisabled = "";
 
-        $accBtnImg = "accept_small.bmp";
-        $refBtnImg = "refuse_small.bmp";
+        $accBtnImg = "vector/accept_small.bmp.svg";
+        $refBtnImg = "vector/refuse_small.bmp.svg";
 
         if ( $ta_approved == 0 )
         {
@@ -143,14 +143,14 @@ echo "<table id=\"add_time_approvement_table\" border=0>";
         else if ( $ta_approved == 1 )
         {
           $accBtnDisabled = "disabled";
-          $accBtnImg = "acceptDis_small.bmp";
+          $accBtnImg = "vector/acceptDis_small.bmp.svg";
           $delRestore = "1";
           $bgcolor = "#AAFFAA";
         }
         else if ( $ta_approved == -1 )
         {
           $refBtnDisabled = "disabled";
-          $refBtnImg = "refuseDis_small.bmp";
+          $refBtnImg = "vector/refuseDis_small.bmp.svg";
           $delRestore = "1";
           $bgcolor = "#FFAAAA";
         }
@@ -158,8 +158,8 @@ echo "<table id=\"add_time_approvement_table\" border=0>";
         {
           $accBtnDisabled = "disabled";
           $refBtnDisabled = "disabled";
-          $accBtnImg = "acceptDis_small.bmp";
-          $refBtnImg = "refuseDis_small.bmp";
+          $accBtnImg = "vector/acceptDis_small.bmp.svg";
+          $refBtnImg = "vector/refuseDis_small.bmp.svg";
           $delRestore = "0";
           $bgcolor = "#DDDDDD";
         }
@@ -193,13 +193,13 @@ echo "<table id=\"add_time_approvement_table\" border=0>";
                 if ( $delRestore == 1 )
                 {
                   echo "<button class=\"journal-icon-button\" onclick=\"mark_as_deleted_add_time_for_user(" . (int) $ta_id . ");\">";
-                    echo "<img title=\"Удалить\" src=\"img/delete_small.bmp\">";
+                    echo "<img title=\"Удалить\" src=\"img/vector/delete_small.bmp.svg\">";
                   echo "</button>";
                 }
                 else
                 {
                   echo "<button class=\"journal-icon-button\" onclick=\"mark_as_undeleted_add_time_for_user(" . (int) $ta_id . ");\">";
-                    echo "<img title=\"Восстановить\" src=\"img/restore_small.bmp\">";
+                    echo "<img title=\"Восстановить\" src=\"img/vector/restore_small.bmp.svg\">";
                   echo "</button>";
                 }
               echo "</td>";

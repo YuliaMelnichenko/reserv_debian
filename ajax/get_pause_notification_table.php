@@ -32,7 +32,7 @@ echo "<td class=\"add_time notification-pause-view-cell\"><h5 class=\"big\">Пр
 echo "</tr>";
 
 $color = "#ddffff";
-$img = "go1.png";
+$img = "vector/go1.png.svg";
 
 foreach ($summary['entries'] as $entry)
 {
@@ -55,12 +55,12 @@ foreach ($summary['entries'] as $entry)
     if ( $color == "#ddffff" )
     { 
       $color = "#ffffff";
-      $img = "go2.png";
+      $img = "vector/go2.png.svg";
     }
     else
     { 
       $color = "#ddffff";
-      $img = "go1.png";
+      $img = "vector/go1.png.svg";
     }  
 }
 

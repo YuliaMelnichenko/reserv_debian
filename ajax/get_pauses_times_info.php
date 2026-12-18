@@ -34,7 +34,7 @@ echo "<table class=\"hor_bor\" border=0>";
       echo "<h5 class=\"big\">Продолжительность приостановки учета времени</h5>";
     echo "</td>";
     echo "<td valign=\"middle\" align=\"right\" width = 145>";
-      echo "<img onclick=\"close_pause_time_list();\" src=\"img/close.png\">";
+      echo "<img onclick=\"close_pause_time_list();\" src=\"img/vector/close.png.svg\">";
     echo "</td>";
   echo "</tr>";
 echo "</table>";

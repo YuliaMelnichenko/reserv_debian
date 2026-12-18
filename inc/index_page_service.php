@@ -35,34 +35,34 @@ function index_presence_status($employeeId, $visit, $openAddTime, $remoteWork)
 
     if ($isLunchPause || is_array($openAddTime)) {
         return array(
-            "<img class=\"work-status\" data-emp=\"$employeeId\" title=\"Обед/приостановка времени\" src=\"img/pause_time.png\">",
+            "<img class=\"work-status\" data-emp=\"$employeeId\" title=\"Обед/приостановка времени\" src=\"img/vector/pause_time.png.svg\">",
             1,
         );
     }
 
     if ($isRemoteNow) {
         return array(
-            "<img class=\"work-status presence-inline-icon\" data-emp=\"$employeeId\" title=\"Работает удаленно\" src=\"img/remoteWorkIcon2.png\">",
+            "<img class=\"work-status presence-inline-icon\" data-emp=\"$employeeId\" title=\"Работает удаленно\" src=\"img/vector/remoteWorkIcon2.png.svg\">",
             1,
         );
     }
 
     if (!$hasVisit) {
         return array(
-            "<img class=\"work-status presence-inline-icon\" data-emp=\"$employeeId\" title=\"На работу не приходил\" src=\"img/home.png\">",
+            "<img class=\"work-status presence-inline-icon\" data-emp=\"$employeeId\" title=\"На работу не приходил\" src=\"img/vector/home.png.svg\">",
             0,
         );
     }
 
     if ($hasGoneHome) {
         return array(
-            "<img class=\"work-status\" data-emp=\"$employeeId\" title=\"Ушел домой\" src=\"img/go_home.png\">",
+            "<img class=\"work-status\" data-emp=\"$employeeId\" title=\"Ушел домой\" src=\"img/vector/go_home.png.svg\">",
             2,
         );
     }
 
     return array(
-        "<img class=\"work-status presence-inline-icon\" data-emp=\"$employeeId\" title=\"На рабочем месте\" src=\"img/in_work2.png\">",
+        "<img class=\"work-status presence-inline-icon\" data-emp=\"$employeeId\" title=\"На рабочем месте\" src=\"img/vector/in_work2.png.svg\">",
         1,
     );
 }
@@ -175,7 +175,7 @@ function index_fetch_presence_rows($link)
             trim($boss['surname'] . ' ' . $boss['firstname'] . ' ' . $boss['lastname']),
             '',
             '',
-            '<img class="presence-inline-icon" title="C днем рождения!" src="img/birthday.png">',
+            '<img class="presence-inline-icon" title="C днем рождения!" src="img/vector/birthday.png.svg">',
             '',
             '',
             '',

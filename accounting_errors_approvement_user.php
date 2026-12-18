@@ -165,13 +165,13 @@ echo "<table class=\"accounting-errors-page-table\">";
                     continue;
                 }
 
-                $acceptImg = "accept_small.bmp";
-                $refuseImg = "refuse_small.bmp";
-                $deleteImg = "delete_small.bmp";
+                $acceptImg = "vector/accept_small.bmp.svg";
+                $refuseImg = "vector/refuse_small.bmp.svg";
+                $deleteImg = "vector/delete_small.bmp.svg";
 
-                $acceptDisabledImg = "acceptDis_small.bmp";
-                $refuseDisabledImg = "refuseDis_small.bmp";
-                $deleteDisabledImg = "close.png";
+                $acceptDisabledImg = "vector/acceptDis_small.bmp.svg";
+                $refuseDisabledImg = "vector/refuseDis_small.bmp.svg";
+                $deleteDisabledImg = "vector/close.png.svg";
 
                 if ($status == 2) {
                     echo "<button class=\"journal-icon-button journal-icon-button-spaced journal-icon-button-disabled\" title=\"Уже принято\" disabled>";
@@ -185,7 +185,7 @@ echo "<table class=\"accounting-errors-page-table\">";
                 }
                 else {
                     echo "<button class=\"journal-icon-button journal-icon-button-spaced\" title=\"Принять\" onclick=\"openAccountingErrorStatusWindow($errorID, 2, '$dateView');\">";
-                    echo "<img class=\"accounting-errors-action-icon\" src=\"img/$acceptImg\" onerror=\"this.src='img/workTimeGood.png';\" alt=\"Принять\">";
+                    echo "<img class=\"accounting-errors-action-icon\" src=\"img/$acceptImg\" onerror=\"this.src='img/vector/workTimeGood.png.svg';\" alt=\"Принять\">";
                     echo "</button>";
                 }
 
@@ -201,7 +201,7 @@ echo "<table class=\"accounting-errors-page-table\">";
                 }
                 else {
                     echo "<button class=\"journal-icon-button journal-icon-button-spaced\" title=\"Отклонить\" onclick=\"openAccountingErrorStatusWindow($errorID, 3, '$dateView');\">";
-                    echo "<img class=\"accounting-errors-action-icon\" src=\"img/$refuseImg\" onerror=\"this.src='img/workTimeBad.png';\" alt=\"Отклонить\">";
+                    echo "<img class=\"accounting-errors-action-icon\" src=\"img/$refuseImg\" onerror=\"this.src='img/vector/workTimeBad.png.svg';\" alt=\"Отклонить\">";
                     echo "</button>";
                 }
 
@@ -212,7 +212,7 @@ echo "<table class=\"accounting-errors-page-table\">";
                 }
                 else {
                     echo "<button class=\"journal-icon-button\" title=\"Удалить\" onclick=\"openAccountingErrorStatusWindow($errorID, 4, '$dateView');\">";
-                    echo "<img class=\"accounting-errors-action-icon\" src=\"img/$deleteImg\" onerror=\"this.src='img/del.png';\" alt=\"Удалить\">";
+                    echo "<img class=\"accounting-errors-action-icon\" src=\"img/$deleteImg\" alt=\"Удалить\">";
                     echo "</button>";
                 }
 
@@ -288,7 +288,7 @@ echo "</div>";
   </div>
 </div>
 
-<script type="text/javascript" src="js/tory.js?v=20260729-layout"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
 <script type="text/javascript" charset="utf-8">
 
 function getAccountingErrorActionName(action) {
