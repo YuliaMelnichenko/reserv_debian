@@ -25,6 +25,13 @@ return function () {
         'Departure must remain disabled while lunch return time is missing'
     );
 
+    foreach (array('07:29:59' => false, '07:30:00' => true, '12:29:59' => true, '12:30:00' => false, '19:00:00' => false) as $time => $available) {
+        test_assert_same($available, is_workday_correction_time($time), 'Correction window boundary: ' . $time);
+        test_assert_same($available, change_out_time('0000-00-00 00:00:00', $time) !== '', 'Departure correction window: ' . $time);
+        test_assert_same($available, change_out_time_disabled('0000-00-00 00:00:00', $time) !== '', 'Blocked departure correction window: ' . $time);
+        test_assert_same($available, change_eat_stop_time($time) !== '', 'Lunch correction window: ' . $time);
+    }
+
     $controller = file_get_contents(__DIR__ . '/../ajax/get_time_registration_div.php');
     $panel = file_get_contents(__DIR__ . '/../inc/time_registration_panel.php');
     test_assert_true(

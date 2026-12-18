@@ -107,7 +107,7 @@ function render_workday_correction_dialog($visit, $periodStart, $userId, $mode)
     foreach ($marks as $label => $column) {
         $value = normalize_datetime_value($visit[$column] ?? null);
         $html .= '<dt>' . html_escape($label) . '</dt><dd>'
-            . ($value !== null ? html_escape(date('d.m.Y H:i:s', strtotime($value))) : 'Не отмечено') . '</dd>';
+            . ($value !== null ? html_escape(date('d.m.Y H:i', strtotime($value))) : 'Не отмечено') . '</dd>';
     }
 
     return $html . '</dl></div><div class="reg_out_time_footer">'

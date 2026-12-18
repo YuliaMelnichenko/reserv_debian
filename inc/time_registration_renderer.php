@@ -66,12 +66,17 @@ function change_time ($user) {
   return $content;
 }
 
+function is_workday_correction_time($currentTime)
+{
+  return $currentTime >= '07:30:00' && $currentTime < '12:30:00';
+}
+
 function change_out_time ( $out_value, $currentTime ) {
   $bgcolor = "#AAFFAA";
   $content = "";
 
   if ( $out_value == "0000-00-00 00:00:00" ) {
-    if ( $currentTime >= "09:00:00" && $currentTime < "19:30:00" ) {
+    if (is_workday_correction_time($currentTime)) {
       $content .= "<td class=\"nopadding_s\">";
       $content .= "<h5 class=\"change_time\">Добавить время ухода?</h5>";
       $content .= "</td>";
@@ -87,7 +92,7 @@ function change_out_time_disabled ( $out_value, $currentTime ) {
   $content = "";
 
   if ( $out_value == "0000-00-00 00:00:00" ) {
-    if ( $currentTime >= "09:00:00" && $currentTime < "19:30:00" ) {
+    if (is_workday_correction_time($currentTime)) {
       $content .= "<td class=\"nopadding_s\">";
       $content .= "<h5 class=\"change_time\">Добавить время ухода?</h5>";
       $content .= "</td>";
@@ -104,7 +109,7 @@ function change_eat_stop_time ( $currentTime ) {
   $bgcolor = "#AAFFAA";
   $content = "";
 
-  if ( $currentTime >= "09:00:00" && $currentTime < "11:30:00" ) {
+  if (is_workday_correction_time($currentTime)) {
     $content .= "<td class=\"nopadding_s\">";
     $content .= "<h5 class=\"change_time\">Добавить время прихода с обеда?</h5>";
     $content .= "</td>";

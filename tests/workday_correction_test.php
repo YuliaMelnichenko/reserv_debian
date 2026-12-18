@@ -20,8 +20,8 @@ return function () {
 
     $lunch = render_workday_correction_dialog($visit, $periodStart, 18, 'lunch');
     test_assert_true(
-        strpos($lunch, 'Уход на обед') !== false && strpos($lunch, '11.12.2026 12:30:00') !== false,
-        'Lunch correction must show the saved lunch departure beside the input'
+        strpos($lunch, 'Уход на обед') !== false && strpos($lunch, '>11.12.2026 12:30</dd>') !== false,
+        'Lunch correction must show the saved lunch departure without seconds'
     );
     test_assert_true(
         strpos($lunch, 'id="change_visit_id" type="hidden" value="77"') !== false,
@@ -29,10 +29,14 @@ return function () {
     );
     $visit['eat_stop_dt'] = '2026-12-11 13:20:00';
     $departure = render_workday_correction_dialog($visit, $periodStart, 18, 'departure');
-    foreach (array('Приход на работу', 'Уход на обед', 'Приход с обеда', '11.12.2026 08:40:00', '11.12.2026 12:30:00', '11.12.2026 13:20:00') as $mark) {
+    foreach (array('Приход на работу', 'Уход на обед', 'Приход с обеда', '>11.12.2026 08:40</dd>', '>11.12.2026 12:30</dd>', '>11.12.2026 13:20</dd>') as $mark) {
         test_assert_true(strpos($departure, $mark) !== false, 'Departure correction must show the saved mark: ' . $mark);
     }
     $departureValues = workday_correction_form_values($visit, $periodStart, 'departure');
+    test_assert_true(
+        strpos($departure, 'type="datetime-local"') < strpos($departure, 'class="workday-correction-marks"'),
+        'Saved marks must follow the date and time input'
+    );
     test_assert_same('2026-12-11T13:20:01', $departureValues['min'], 'Departure must follow the saved lunch return');
     test_assert_same(null, workday_correction_departure_error($visit, '2026-12-11 19:00:00'), 'A valid departure after lunch must remain available');
     test_assert_true(workday_correction_departure_error($visit, '2026-12-11 13:00:00') !== null, 'Departure before lunch return must be rejected');

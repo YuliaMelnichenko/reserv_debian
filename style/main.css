@@ -1285,7 +1285,7 @@ div.report_head_stub_left {
 
 #delay_out_time {
   position: fixed;
-  width: 560px;
+  width: 350px;
   max-width: calc(100vw - 24px);
   box-sizing: border-box;
   height: auto;
@@ -1339,14 +1339,14 @@ div.report_head_stub_left {
 }
 
 .workday-correction-body {
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 12px;
   margin: 0 15px;
 }
 
 .workday-correction-input input[type="datetime-local"] {
-  width: 190px;
+  width: 100%;
   max-width: 100%;
   box-sizing: border-box;
 }
@@ -3382,7 +3382,7 @@ li:hover ul, li.over ul { display: block; }
   width: 26px;
   height: 24px;
   padding: 2px;
-  background: #f8d888;
+  background: #ddeeff;
   border: 1px solid #888888;
   cursor: pointer;
 }
