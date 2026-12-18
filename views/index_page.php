@@ -266,8 +266,8 @@ if (
             echo "<span class=\"current-employee-info\">Текущий отчетный период</span>";
           echo "</td>";
           echo "<td class=\"brd\" valign=\"middle\" align=\"center\">";
-            echo "<span class=\"current-employee-info\">" . date('d.m.Y H:i:s', strtotime($startDTStr))
-              . " - " . date('d.m.Y H:i:s', strtotime($stopDTStr)) . "</span>";
+            echo "<span class=\"current-employee-info\">" . date('d.m.Y H:i', strtotime($startDTStr))
+              . " - " . date('d.m.Y H:i', strtotime($stopDTStr)) . "</span>";
           echo "</td>";
         echo "</tr>";
 
@@ -508,9 +508,9 @@ if (
     echo "</table>";
 
   }
-  echo "<font size=\"2\" color=\"#444444\" face=\"Arial\">";
-    include_once dirname(__DIR__) . "/end.php";
-  echo "</font>";
+  // echo "<font size=\"2\" color=\"#444444\" face=\"Arial\">";
+  // include_once dirname(__DIR__) . "/end.php";
+  // echo "</font>";
 echo "</div>";
 
 ?>

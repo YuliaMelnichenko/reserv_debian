@@ -298,11 +298,11 @@ echo "<div class=\"report_window_main\" id=\"report_window_main\">";
 echo "</tr>";
 echo "</table>";
 
-echo "<font size=\"2\" color=\"#444444\" face=\"Arial\">";
+// echo "<font size=\"2\" color=\"#444444\" face=\"Arial\">";
 
-include_once dirname(__DIR__) . "/end.php";
+// include_once dirname(__DIR__) . "/end.php";
 
-echo "</font>";
+// echo "</font>";
 echo "</div>";
 ?>
 

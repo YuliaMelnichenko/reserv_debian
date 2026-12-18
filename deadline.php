@@ -457,9 +457,9 @@ auth();
     echo "</tr>";
     echo "</table>";
   }
-  echo "<font size=\"2\" color=\"#444444\" face=\"Arial\">";
-    include_once __DIR__ . "/end.php";
-  echo "</font>";
+  // echo "<font size=\"2\" color=\"#444444\" face=\"Arial\">";
+  // include_once __DIR__ . "/end.php";
+  // echo "</font>";
 echo "</div>";
 ?>
 
