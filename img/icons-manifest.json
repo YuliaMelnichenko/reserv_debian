@@ -1,0 +1,677 @@
+[
+  {
+    "file": "accept_small.bmp",
+    "width": 14,
+    "height": 14,
+    "corner": "FFE7FDFF",
+    "sha256": "977AE82F8B0D03D1C1B9EBD287651E43243C568F718E1811578BDCEE364F5BED",
+    "id": "icon-accept_small-bmp",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "acceptDis_small.bmp",
+    "width": 14,
+    "height": 14,
+    "corner": "FFE7FDFF",
+    "sha256": "46FA92A82E54E7C30B4B4567CDCFE1D783665E39F17B5B19D25543826342602E",
+    "id": "icon-acceptDis_small-bmp",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "AddworkTimeBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "6491E9755F37F63B60637EEB4D00C350AE66B543A7580BA3587885C9A24FDC77",
+    "id": "icon-AddworkTimeBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "AddworkTimeCur.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "CF389E96DAE2B41E63E6DB12B76666F203757005110FB98B3F4273E60417EF23",
+    "id": "icon-AddworkTimeCur-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "AddworkTimeGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "4A8095BE1C6D5777611F801E0655384CE06568F018D91B9E2E0BB4C9AC5D1204",
+    "id": "icon-AddworkTimeGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "AddworkTimeListBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "C7A1D8C780EC878527E48BEF6495E5AC7C46562B393C3377FE23DF703B33A6C4",
+    "id": "icon-AddworkTimeListBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "AddworkTimeListCur.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "4ACAE9D137F9FEA90757FCFC860F28FE83E4E16B1D92A8B3879BF30E06485A79",
+    "id": "icon-AddworkTimeListCur-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "AddworkTimeListGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "2192491BB7729B79BE2EE18BB757A7BE48BA265A065E5C7B47020A59B78F580A",
+    "id": "icon-AddworkTimeListGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "attention.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "B667101E1114D3D63E49CFCB557EB28261BE37D67F1910B035497D87529FCF2C",
+    "id": "icon-attention-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "birthday.png",
+    "width": 23,
+    "height": 23,
+    "corner": "00000000",
+    "sha256": "EB5402BBE49434F8C043CA75E2F29B40FEA01641B6E5BF39ACB71A329C908E66",
+    "id": "icon-birthday-png",
+    "viewBox": "0 0 23 23"
+  },
+  {
+    "file": "business_trip.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "89441AA615F5AA3E72C5992584CC931172CDF43416ADADBAE7AD25A7548F4560",
+    "id": "icon-business_trip-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "business_trip1.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "87A08597C4AE6F5C228CEC5E5FCB980F9BA989C7486F7625C9EBE724829489DA",
+    "id": "icon-business_trip1-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "business_trip2.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "0FA02C55F3D5C579B89FC013223AEA5ADB46F3661A5A957B61124DE4A42C657E",
+    "id": "icon-business_trip2-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "business_trip3.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "303892309328C97A7AD1B84F68387F21FDDFFEFDFE7E85AB56B8A0843359CF11",
+    "id": "icon-business_trip3-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "close.png",
+    "width": 28,
+    "height": 28,
+    "corner": "FFE1E1E1",
+    "sha256": "A3F1DD792CE9D4738A5E0AD61AAA3B89C0ACF921D161BB2E97E5398FBFF3350D",
+    "id": "icon-close-png",
+    "viewBox": "0 0 28 28"
+  },
+  {
+    "file": "closeSmall.png",
+    "width": 14,
+    "height": 14,
+    "corner": "FFECECEC",
+    "sha256": "4F378D08DDEEB580CA9BFBBB7D0F390371F19B2F547FAE4CC5DA8DF77430030C",
+    "id": "icon-closeSmall-png",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "delaySUExpl2.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FF7F7F7F",
+    "sha256": "C7594540EF812B6140189D5ABF67238F644A3B681D6CEFC617491DF5320D4F0D",
+    "id": "icon-delaySUExpl2-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "delaySUExpl2Bad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FF7F7F7F",
+    "sha256": "F03101C2D358F1453418A9DBA67743DC3F1DC7766E19E73BB7256184D917DEF7",
+    "id": "icon-delaySUExpl2Bad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "delaySUExpl2Good.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FF7F7F7F",
+    "sha256": "71C46D000384BC6F7AE050A3582AC0A7D9EFF44D168EB6296DFDA32386DEFA0B",
+    "id": "icon-delaySUExpl2Good-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "delete_small.bmp",
+    "width": 14,
+    "height": 14,
+    "corner": "FFE7FDFF",
+    "sha256": "1F148B6A48449CFD86D06E0440AC31DB4998DC8DE7DC6FAD440AFD55E1EF0252",
+    "id": "icon-delete_small-bmp",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "delete.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "FF6C5E80F7CF228D6D7165F061D56026271B65D72B34DBD9FD686DD47BFF0337",
+    "id": "icon-delete-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "din.png",
+    "width": 16,
+    "height": 16,
+    "corner": "00000000",
+    "sha256": "4EA294FFB3E52F36760EEB9D45F53487E2E2B08F78454136DC7F4DBF3692C82F",
+    "id": "icon-din-png",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "dva.bmp",
+    "width": 16,
+    "height": 16,
+    "corner": "FFDDEEFF",
+    "sha256": "32322F24D29709F10677AD8BD52EE004A81A89FDF7D7F26EE9DA00E3EB04BE35",
+    "id": "icon-dva-bmp",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "excel.svg",
+    "width": 48,
+    "height": 48,
+    "corner": null,
+    "sha256": "A48AC39C4340832AAAC53596407A9E1EC7F978266CD830F7BB225F5F1C9DA023",
+    "id": "icon-excel-svg",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "go_home.png",
+    "width": 23,
+    "height": 23,
+    "corner": "00000000",
+    "sha256": "2D031B92D235159B07FBCAB2AF4B981CB4054C5B03284F058D1177FBFB571C07",
+    "id": "icon-go_home-png",
+    "viewBox": "0 0 23 23"
+  },
+  {
+    "file": "go1.png",
+    "width": 24,
+    "height": 12,
+    "corner": "FFDDFFFF",
+    "sha256": "ADB2846C013B1B4949CD76AF628FC68975ADC37107ABCA90A769B2A830CB7471",
+    "id": "icon-go1-png",
+    "viewBox": "0 0 24 12"
+  },
+  {
+    "file": "go2.png",
+    "width": 24,
+    "height": 12,
+    "corner": "FFFFFFFF",
+    "sha256": "41EE83E080BADD8F6E19BB82C9D57C87AD39AB9982F34B9E5C4CC307EE0218E0",
+    "id": "icon-go2-png",
+    "viewBox": "0 0 24 12"
+  },
+  {
+    "file": "home.png",
+    "width": 50,
+    "height": 49,
+    "corner": "00FFFFFF",
+    "sha256": "8D1FD2A5F56D43CBA13A100265A80B0B8B30FBB7527555D2AEA9AD038AF39202",
+    "id": "icon-home-png",
+    "viewBox": "0 0 50 49"
+  },
+  {
+    "file": "in_work2.png",
+    "width": 23,
+    "height": 23,
+    "corner": "00000000",
+    "sha256": "1C15AAF2F7C2C26DBBC520F626C8FA1ACCBF509F9D1C39A22CE6E3BB7ACAB6CB",
+    "id": "icon-in_work2-png",
+    "viewBox": "0 0 23 23"
+  },
+  {
+    "file": "logout3.png",
+    "width": 24,
+    "height": 24,
+    "corner": "00000000",
+    "sha256": "2C710C384ADC6CE130180530AA6674503D69833E602B9AE9F5A6C497460E06E4",
+    "id": "icon-logout3-png",
+    "viewBox": "0 0 24 24"
+  },
+  {
+    "file": "lunchTimeBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "AA0830A8A2EF9ED7679A31D17EB7A4DBBF56211FE405E2065CAD78AFB0E4A40C",
+    "id": "icon-lunchTimeBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "lunchTimeCur.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "7A1E07377D65FCA6C6CE71447161B137176CDE3217C729E6B0641407C628D7F2",
+    "id": "icon-lunchTimeCur-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "lunchTimeGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "B4FA5404A92621C7908A477A0AC8CB6F33CE7023492FC89AE8DC14A2B1D42357",
+    "id": "icon-lunchTimeGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "minus.bmp",
+    "width": 16,
+    "height": 16,
+    "corner": "FFDDEEFF",
+    "sha256": "298347DF5FD4003EE96F05ECAC0D46E0E3E6DD86BBC8C6A5C54AAD11DBD1B85C",
+    "id": "icon-minus-bmp",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "news.png",
+    "width": 24,
+    "height": 24,
+    "corner": "00000000",
+    "sha256": "805820E57225DE7405912BEC80B6F69FAFF4AB7A6853273EA45F3C3EABEDA0E6",
+    "id": "icon-news-png",
+    "viewBox": "0 0 24 24"
+  },
+  {
+    "file": "NormBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "92FE69DF12072FF84FD18251F2819261340241A388F74AE3B06A0627C71F92FB",
+    "id": "icon-NormBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "NormGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "FA7BFF2DA9902C6DF5CE85E4069E55BF7B09935DDFA7D08A9B210C792908E3C5",
+    "id": "icon-NormGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "OverloadgBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFED1C24",
+    "sha256": "ED103CE568576BCEDA7EBEE3CEBDD2F7C0BF4A64E3E21FF06CB72CE1592E934C",
+    "id": "icon-OverloadgBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "OverloadGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FF22B14C",
+    "sha256": "59820B18A206F39A67F06E6C714948FD8D94FA78AACA9580509AC97F7FA61CEF",
+    "id": "icon-OverloadGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "pause_time.png",
+    "width": 23,
+    "height": 23,
+    "corner": "00000000",
+    "sha256": "CD3A4FD936B7D3A78E625FEB6ADCED8DA79FFBE630B931508C8F81569C4C3615",
+    "id": "icon-pause_time-png",
+    "viewBox": "0 0 23 23"
+  },
+  {
+    "file": "pause.png",
+    "width": 24,
+    "height": 12,
+    "corner": "FFF8D888",
+    "sha256": "3CFCEE84699D0788E2B5590A30F56C33F7371C204099CA741B01B685C944A340",
+    "id": "icon-pause-png",
+    "viewBox": "0 0 24 12"
+  },
+  {
+    "file": "pauseDisabled.png",
+    "width": 24,
+    "height": 12,
+    "corner": "FFF8D888",
+    "sha256": "7A87BBAB9D2F5D403C09A5B51909AB6A2E535B2156BC7E31500E828361C2AE0F",
+    "id": "icon-pauseDisabled-png",
+    "viewBox": "0 0 24 12"
+  },
+  {
+    "file": "PauseTimeBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "D8EBF74B820782EB45876189799EA7E99ADC7A2DF5AC327E11F274B10796647F",
+    "id": "icon-PauseTimeBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "PauseTimeCur.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "8BE66E1AED2B91E0EDEAE637F0AEBB6C0018AADF5F1FD5B33DC83966C5BD759D",
+    "id": "icon-PauseTimeCur-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "PauseTimeGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FF82FF82",
+    "sha256": "DAC5869CB7DB5C8B2EB57D1271F72946D148F350F896DA02F396E68C0DB884B5",
+    "id": "icon-PauseTimeGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "PenaltyBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "84D35A39611BDA9F8AB5140D2E235F0FCB065B3C75854EF7873CCFBCB53FB538",
+    "id": "icon-PenaltyBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "PenaltyCur.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "EEB87E8740F150C732DECD374CDC068FF105033F63F7A1E9CC1C99CA88F7F67E",
+    "id": "icon-PenaltyCur-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "PenaltyGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "F95B441CA2D2C38947A0D811DE3E1D6522F094FA72C66B77423E0FA56F28C02E",
+    "id": "icon-PenaltyGood-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "plus.bmp",
+    "width": 16,
+    "height": 16,
+    "corner": "FFDDEEFF",
+    "sha256": "4ED60F59B3F78EF2B10C7AAB0FDAF0965C7192DD0B6D2CD5A1514F817AD13A83",
+    "id": "icon-plus-bmp",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "plus.png",
+    "width": 24,
+    "height": 24,
+    "corner": "00000000",
+    "sha256": "0B409EF5D4FED5908584098AFF76C2BE56D076B3F1B33EE89C0B59389BCAB35A",
+    "id": "icon-plus-png",
+    "viewBox": "0 0 24 24"
+  },
+  {
+    "file": "red.png",
+    "width": 16,
+    "height": 16,
+    "corner": "00000000",
+    "sha256": "50D7E986BD9A974AC940E636793935DC53AB49979A299886AF90DA9A62A5049F",
+    "id": "icon-red-png",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "red2.png",
+    "width": 64,
+    "height": 64,
+    "corner": "00000000",
+    "sha256": "F5E20AE20F3131C817AEE31A64D4C16CBD04CD33FE5ABF4F6FB27F3E953A0459",
+    "id": "icon-red2-png",
+    "viewBox": "0 0 64 64"
+  },
+  {
+    "file": "refuse_small.bmp",
+    "width": 14,
+    "height": 14,
+    "corner": "FFE7FDFF",
+    "sha256": "2638F871BE805CE1B7DEEDDB523A16044E746F66E75C02F987EB3170F9BE6C72",
+    "id": "icon-refuse_small-bmp",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "refuseDis_small.bmp",
+    "width": 14,
+    "height": 14,
+    "corner": "FFE7FDFF",
+    "sha256": "905E9734F073A8D2D09231346BEF17324E6420C6DA13C5883DC8E680CE750213",
+    "id": "icon-refuseDis_small-bmp",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "remoteWorkBad.png",
+    "width": 14,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "E70DEA688C8E3D900EA761DB2C4AF59CF7DEACF895C541191150DECE8081DD71",
+    "id": "icon-remoteWorkBad-png",
+    "viewBox": "0 0 14 12"
+  },
+  {
+    "file": "remoteWorkCur.png",
+    "width": 14,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "F27D6C052BBA3DD70D5E846F0A406F44E1C477648534162D19DA7BEF01F4AAAA",
+    "id": "icon-remoteWorkCur-png",
+    "viewBox": "0 0 14 12"
+  },
+  {
+    "file": "remoteWorkGood.png",
+    "width": 14,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "8CF6E7509627B2160FDF2F6DFE01C0B116903145E818A00F2E101D368F0FC78B",
+    "id": "icon-remoteWorkGood-png",
+    "viewBox": "0 0 14 12"
+  },
+  {
+    "file": "remoteWorkIcon2.png",
+    "width": 50,
+    "height": 49,
+    "corner": "00FFFFFF",
+    "sha256": "CC53DFFDCD53CB03C90AD21E999AC47C2CBACF6CC48ED7967E82EB27843E14CF",
+    "id": "icon-remoteWorkIcon2-png",
+    "viewBox": "0 0 50 49"
+  },
+  {
+    "file": "report_head_left.png",
+    "width": 100,
+    "height": 53,
+    "corner": "FF999999",
+    "sha256": "59611AB48BEF481DEA0B01A318CA148FB858BE5AEA13E5DF03BC3B4F2902EC4D",
+    "id": "icon-report_head_left-png",
+    "viewBox": "0 0 100 53"
+  },
+  {
+    "file": "report_small.png",
+    "width": 13,
+    "height": 13,
+    "corner": "FFFEFDFE",
+    "sha256": "ECDB4237DC60C5A4D3A666F6885A1EB44B1F0F5CEF68C430EC607D3D004BDBEF",
+    "id": "icon-report_small-png",
+    "viewBox": "0 0 13 13"
+  },
+  {
+    "file": "restore_small.bmp",
+    "width": 14,
+    "height": 14,
+    "corner": "FFE7FDFF",
+    "sha256": "FD2CF1D3B2BE4E4D5DB0A7E1DDCB99747840E5B50B6E32EB2B97B0051BD2028B",
+    "id": "icon-restore_small-bmp",
+    "viewBox": "0 0 14 14"
+  },
+  {
+    "file": "rollbackState.png",
+    "width": 24,
+    "height": 12,
+    "corner": "FFF8D888",
+    "sha256": "1C8200BA80086ADB72D3C4B8E415395F599E77A56B365F7AD1DDF7643023F141",
+    "id": "icon-rollbackState-png",
+    "viewBox": "0 0 24 12"
+  },
+  {
+    "file": "sick.png",
+    "width": 23,
+    "height": 23,
+    "corner": "00000000",
+    "sha256": "4315F668A7D4355B35B54504F4D21DCD4DBC618F2D09EF317FCA8EA134195578",
+    "id": "icon-sick-png",
+    "viewBox": "0 0 23 23"
+  },
+  {
+    "file": "sport_disabled.png",
+    "width": 19,
+    "height": 10,
+    "corner": "00000000",
+    "sha256": "1FC9F5D94F6ECAA7820DC5FB6907BFB7BECB6C3F3E04D33D769FB0130F1C2833",
+    "id": "icon-sport_disabled-png",
+    "viewBox": "0 0 19 10"
+  },
+  {
+    "file": "sport.png",
+    "width": 19,
+    "height": 10,
+    "corner": "00000000",
+    "sha256": "ACD04A201B086F680E7FC4F9F5EC893651C84881801E2B8FE6D4B9E3F33C2C37",
+    "id": "icon-sport-png",
+    "viewBox": "0 0 19 10"
+  },
+  {
+    "file": "superuser.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "D7F51F52FAF17D64AA6F7216CA287B6929ED015B065D18EE313A606E6A90F692",
+    "id": "icon-superuser-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "superuserBad.png",
+    "width": 16,
+    "height": 16,
+    "corner": "FFFFAEC9",
+    "sha256": "1CF33D1ECAA508C42BD47BDC4356A23C27CE25B6FA97CA22A01EBD325CAB1E98",
+    "id": "icon-superuserBad-png",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "superuserGood.png",
+    "width": 16,
+    "height": 16,
+    "corner": "FFAAFFAA",
+    "sha256": "B95C1574E3F6D97B90207F66A9BECD560E17CDBFC4A3B093DBB2221CFF8A5A5B",
+    "id": "icon-superuserGood-png",
+    "viewBox": "0 0 16 16"
+  },
+  {
+    "file": "vacation.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "A15B5E244F8BABB1D93BE225F24D3C95CCAF2D71FC36E95E9A5551DE850D7166",
+    "id": "icon-vacation-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "vacation1.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "E264163B9F2F62B6F0C4319BA80C2204957DE65B94C77BDF6D47B3534EB89F80",
+    "id": "icon-vacation1-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "vacation2.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "88F2E8119A579BCDEF314C07A833233C8301849F262B824937D3F18B704E0101",
+    "id": "icon-vacation2-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "vacation3.png",
+    "width": 48,
+    "height": 48,
+    "corner": "00000000",
+    "sha256": "5B73CDFCD80638443ACB5F4D5118B18F0AB43887444B383894E2664450EC28FD",
+    "id": "icon-vacation3-png",
+    "viewBox": "0 0 48 48"
+  },
+  {
+    "file": "workTimeBad.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFFFDDDD",
+    "sha256": "E9B41870239E5BF5463262AB72DB0A1D6B14D4C50722275B7778C6DD8829129C",
+    "id": "icon-workTimeBad-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "workTimeCur.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDEEFF",
+    "sha256": "FA98BFA2ECF9F6BC17433D1EA812A55BD403FA71BD2C92C3C4A7941F6A2CFDFC",
+    "id": "icon-workTimeCur-png",
+    "viewBox": "0 0 12 12"
+  },
+  {
+    "file": "workTimeGood.png",
+    "width": 12,
+    "height": 12,
+    "corner": "FFDDFFDD",
+    "sha256": "1777A89577229748BB2A57381060F1246038AA235990E8B73E3CA0E11282652F",
+    "id": "icon-workTimeGood-png",
+    "viewBox": "0 0 12 12"
+  }
+]
