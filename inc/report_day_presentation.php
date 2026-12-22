@@ -337,6 +337,7 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
 
 
     if ($showVisitRows) {
+    if ($workWOEat > 0) {
     $tableContent .=   "<div class = \"special_time_rep report-office-work\">";
     $tableContent .=       "<div class = \"work_time_rep\">";
     $tableContent .=           "<div class = \"report_no_padding_rep\" align = \"left\" width = 10px>";
@@ -366,6 +367,8 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
       $tableContent .=           "</div>";
     }
     $tableContent .=   "</div>";
+
+    }
 
     if ($locations['remote'] > 0) {
       $tableContent .= '<div class="time_rep report-remote-work" title="Время на удалённой работе. Обед и приостановки вычитаются отдельными строками">'

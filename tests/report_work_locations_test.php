@@ -70,9 +70,8 @@ return function () {
         $stats[22][0] = $homeAllDay;
         $stats[3][0] = array();
         $homeHtml = get_cell_content_by_stat($stats, 0, 165, 18, '09:00:00', 30);
-        preg_match('/class = "special_time_rep report-office-work".*?class="time_rep report-remote-work"/s', $homeHtml, $officeRow);
-        test_assert_true(strpos(strip_tags($officeRow[0] ?? ''), '00:00:00') !== false, 'A full home day must show zero office hours');
-        test_assert_true(strpos($officeRow[0] ?? '', 'class="middleRed"') === false, 'A home day must not mark zero office hours as a separate shortage');
+        test_assert_true(strpos($homeHtml, 'report-office-work') === false, 'A full home day must not render a zero office row');
+        test_assert_true(strpos($homeHtml, 'report-remote-work') !== false && strpos($homeHtml, 'title="обеденное время"') !== false, 'Hiding zero office hours must preserve home time and the separate lunch deduction');
         test_assert_true(strpos($homeHtml, '09:00:00') !== false && strpos($homeHtml, '08:00:00') !== false, 'Full home shift minus lunch must retain the eight-hour daily total');
         foreach (array(1, 2, 5, 6) as $key) {
             $stats[$key][0] = 'NDF';
@@ -84,6 +83,11 @@ return function () {
         test_assert_true(strpos($html, 'src="img/business_trip.png"') !== false && strpos($html, 'report-trip-work') !== false, 'Trip work must use the presence trip icon');
         test_assert_true(strpos($html, 'report-office-work') === false && strpos($html, 'title="обеденное время"') === false, 'Trip-only day must not display zero work or lunch rows');
         test_assert_true(strpos($html, '08:00:00') !== false, 'Trip-only day must retain accepted hours and the daily total');
+        $other[0] = $day . ' 09:00:00';
+        $other[1] = $day . ' 17:00:00';
+        $stats[3][0] = array($other);
+        $offsiteHtml = get_cell_content_by_stat($stats, 0, 165, 18, '09:00:00', 30);
+        test_assert_true(strpos($offsiteHtml, 'report-office-work') === false, 'Zero office hours must also be hidden for other offsite work');
     } finally {
         $_SESSION = $sessionBefore;
     }
