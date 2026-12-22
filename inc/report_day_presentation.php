@@ -5,6 +5,7 @@ require_once __DIR__ . '/time_format.php';
 require_once __DIR__ . '/work_duration.php';
 require_once __DIR__ . '/calendar.php';
 require_once __DIR__ . '/date_range.php';
+require_once __DIR__ . '/report_work_locations.php';
 
 function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $defaultStartTimeStr, $user_allowedDelay ){
   $delayCheckEnabled = 1;
@@ -81,7 +82,13 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
   $eatNorm = 1 * 60 * 60;
 
   $changesArr = is_there_day_change_betw( $days_work_start, $days_eat_start, $days_eat_stop, $days_work_stop, $days_day_state );
-  $durations = get_durations( $days_work_start, $days_work_stop, $days_eat_start, $days_eat_stop, $days_add_info, $days_day_state, $days_day_currday );
+  $durations = get_durations( $days_work_start, $days_work_stop, $days_eat_start, $days_eat_stop, $days_add_info, $days_day_state, $days_day_currday, $currentDateArr[1] );
+  $locations = get_report_work_location_durations(
+    $days_work_start, $days_work_stop, $days_eat_start, $days_eat_stop, $days_add_info,
+    $days_day_state, $days_day_currday, $stats[22][$index] ?? array(), $currentDateArr[1]
+  );
+  $showVisitRows = !($locations['trip'] > 0 && $durations[0] === 0 && $durations[1] === 0);
+  $locationClass = $locations['remote'] > 0 || $locations['trip'] > 0 ? ' report-day-locations' : '';
   $crossDayPeriod = 0;//$changesArr[4];
 
   if ( $currentDate == $days_dates_set )
@@ -130,9 +137,10 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
   }
 
 
-  $workWOEat = $durations[0];
+  $workWOEat = max(0, $durations[0] - $locations['remote']);
 
-  $workWOEatStr = colored_result( "", $workWOEat, $dayNorm, 0, $commonChechState, 0 );
+  $officeCheck = $locations['remote'] > 0 ? 0 : $commonChechState;
+  $workWOEatStr = colored_result( "", $workWOEat, $dayNorm, 0, $officeCheck, 0 );
 
   $resultTime = $durations[3];
   $resultTimeStr = colored_result( "", $resultTime, $dayNorm, 0, $commonChechState, 0 );
@@ -142,6 +150,8 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
 
   $addTimeDuration = $durations[2];
   $addTimeDurationStr = colored_result( "", $addTimeDuration, 0, 0, 0, 0 );
+  $offsiteDuration = $locations['offsite'];
+  $offsiteDurationStr = colored_result('', $offsiteDuration, 0, 0, 0, 0);
 
   $pauseTimeDuration = $durations[5];
   $pauseTimeDurationStr = colored_result( "", $pauseTimeDuration, 0, 0, 0, 0 );
@@ -237,6 +247,9 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
   $workDayRange = "";
   {
     $workDayRange = get_range_by_times_pair( $days_work_start, $days_work_stop, $isCurrentDay, $commonChechState, $defaultStartTimeStr, $user_allowedDelay, $crossDayPeriod );
+    if ($locations['remote'] > 0) {
+      $workDayRange = '<h5 class="middleSmall">Отметки начала и окончания смены</h5>' . $workDayRange;
+    }
   }
 
   $eatRange = "";
@@ -323,10 +336,11 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
     $tableContent .=      "</div>";
 
 
-    $tableContent .=   "<div class = \"special_time_rep\">";
+    if ($showVisitRows) {
+    $tableContent .=   "<div class = \"special_time_rep report-office-work\">";
     $tableContent .=       "<div class = \"work_time_rep\">";
     $tableContent .=           "<div class = \"report_no_padding_rep\" align = \"left\" width = 10px>";
-    $tableContent .=             "<img title=\"рабочее время\" src=\"$timeSpendImg\"/>";
+    $tableContent .=             "<img title=\"Время в офисе. Обед и приостановки вычитаются отдельными строками\" alt=\"Время в офисе\" src=\"$timeSpendImg\"/>";
     $tableContent .=           "</div>";
       $tableContent .=          "<div class = \"report_no_padding_rep inf\" data-tooltip=\"$uidWork\" valign = \"top\" align = \"left\" width = 50px>";
       $tableContent .=            $workWOEatStr;
@@ -353,6 +367,12 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
     }
     $tableContent .=   "</div>";
 
+    if ($locations['remote'] > 0) {
+      $tableContent .= '<div class="time_rep report-remote-work" title="Время на удалённой работе. Обед и приостановки вычитаются отдельными строками">'
+        . '<div class="report_no_padding_rep"><img src="img/remoteWorkIcon2.png" width="12" height="12" alt="Работа из дома"></div>'
+        . '<div class="report_no_padding_rep">' . colored_result('', $locations['remote'], 0, 0, 0, 0) . '</div></div>';
+    }
+
     $tableContent .=   "<div class = \"time_rep\">";
     $tableContent .=       "<div class = \"work_time_rep\">";
     $tableContent .=           "<div class = \"report_no_padding_rep\" align = \"center\" width = 10px>";
@@ -371,15 +391,23 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
     $tableContent .=      "</div>";
     $tableContent .=   "</div>";
 
+    }
+
+    if ($locations['trip'] > 0) {
+      $tableContent .= '<div class="time_rep report-trip-work" title="Работа в командировке: принятые руководителем часы">'
+        . '<div class="report_no_padding_rep"><img src="img/business_trip.png" width="12" height="12" alt="Командировка"></div>'
+        . '<div class="report_no_padding_rep">' . colored_result('', $locations['trip'], 0, 0, 0, 0) . '</div></div>';
+    }
+
     $tableContent .=   "<div class = \"time_rep\">";
 
-    if ( $addTimeDuration != 0 )
+    if ( $offsiteDuration != 0 )
     {
       $tableContent .=           "<div class = \"report_no_padding_rep\" align = \"center\" width = 15px>";
       $tableContent .=             "<img title=\"рабочее время вне офиса\" src=\"$addTimeImg\"/>";
       $tableContent .=           "</div>";
       $tableContent .=           "<div class = \"report_no_padding_rep\" align = \"left\" width = 40px>";
-      $tableContent .=             $addTimeDurationStr;
+      $tableContent .=             $offsiteDurationStr;
       $tableContent .=           "</div>";
     }
     else
@@ -458,7 +486,7 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
 
    if ($prefix == "<h5 class=\"middleBold\">Текущий день"){
    $content  = "<td class=\"report_no_padding\" bgcolor=\"$dayColor\" bordercolor=\"#888888\" valign=\"$valignMode\" align=\"$cellaligment\" width = $cellWidth>";
-   $content .=   "<div class=\"report_body_head_day\" id=\"report_body_head_day\">";
+   $content .=   "<div class=\"report_body_head_day$locationClass\" id=\"report_body_head_day\">";
      //$content .=     "$unformattedContent1$unformattedContent2";
    $content .=     "$tableContent";
    $content .=   "<div>";
@@ -466,7 +494,7 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
    }
    else {
     $content  = "<td class=\"report_no_padding\" bgcolor=\"$dayColor\" bordercolor=\"#888888\" valign=\"top\" align=\"$cellaligment\" width = $cellWidth>";
-    $content .=   "<div class=\"report_body_head_day_first\" id=\"report_body_head_day_first\">";
+    $content .=   "<div class=\"report_body_head_day_first$locationClass\" id=\"report_body_head_day_first\">";
     $content .=     "$tableContent";
     $content .=   "<div>";
     $content .= "</td>";

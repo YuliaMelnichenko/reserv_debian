@@ -36,6 +36,7 @@ $testFiles = array(
     __DIR__ . '/pause_journal_test.php',
     __DIR__ . '/php85_compatibility_test.php',
     __DIR__ . '/report_renderer_test.php',
+    __DIR__ . '/report_work_locations_test.php',
     __DIR__ . '/remote_work_test.php',
     __DIR__ . '/request_input_test.php',
     __DIR__ . '/staff_leaves_test.php',

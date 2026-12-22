@@ -5,6 +5,7 @@ require_once __DIR__ . '/calendar.php';
 require_once __DIR__ . '/work_calendar.php';
 require_once __DIR__ . '/work_duration.php';
 require_once __DIR__ . '/project_database.php';
+require_once __DIR__ . '/report_work_locations.php';
 
 function get_stat_set_by_range_full_ex( $startDate, $stopDate, $userID, $userRate ){
   $userDayNorm = ( $userRate / 5 ) * 60 * 60;
@@ -121,6 +122,11 @@ function get_stat_set_by_range_full_ex( $startDate, $stopDate, $userID, $userRat
   $currentDateArr = get_current_datetime_in_timezone();
   $currentDate = $currentDateArr[2];
   $currentDateTime = $currentDateArr[1];
+  $remoteWorkByDay = query_report_remote_work_by_day($link, $userID, $startDate, $stopDate);
+  if ($remoteWorkByDay === false) {
+    $days_errors[] = 'MYSQL: ' . db_error($link);
+    $remoteWorkByDay = array();
+  }
   $unfinishedHistoricalDates = array();
 
 
@@ -804,6 +810,9 @@ function get_stat_set_by_range_full_ex( $startDate, $stopDate, $userID, $userRat
   $stats[] = $days_timeZoneSec;         // 19
   $stats[] = $days_dayTransitionTime;   // 20
   $stats[] = $days_leave_events; // 21
+  $stats[] = array_map(function ($day) use ($remoteWorkByDay) {
+    return $remoteWorkByDay[$day] ?? array();
+  }, $days_dates_set); // 22: intervals recorded by the remote-work button
 
   return $stats;
 }

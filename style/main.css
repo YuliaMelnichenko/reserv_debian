@@ -3429,6 +3429,16 @@ li:hover ul, li.over ul { display: block; }
   justify-content: center;
 }
 
+div.report_body_head_day.report-day-locations {
+  height: auto;
+  min-height: 110px;
+}
+
+div.report_body_head_day_first.report-day-locations {
+  height: auto;
+  min-height: 95px;
+}
+
 .activity {
   display: flex;
   flex-direction: row;

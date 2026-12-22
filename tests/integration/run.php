@@ -22,6 +22,7 @@ $testFiles = array(
     __DIR__ . '/pause_remote_work_test.php',
     __DIR__ . '/presence_query_test.php',
     __DIR__ . '/report_employee_filter_test.php',
+    __DIR__ . '/report_work_locations_test.php',
     __DIR__ . '/accounting_trip_missing_data_test.php',
     __DIR__ . '/accounting_errors_active_employee_test.php',
     __DIR__ . '/legacy_datetime_audit_sql_test.php',
