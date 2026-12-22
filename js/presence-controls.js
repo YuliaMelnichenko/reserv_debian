@@ -4,6 +4,9 @@
   var feedbackTimer;
 
   function showFeedback(button, message) {
+    document.querySelectorAll('.phone_tooltip').forEach(function(tooltip) {
+      tooltip.style.display = 'none';
+    });
     var feedback = document.getElementById('presence_copy_feedback');
 
     if (!feedback) {

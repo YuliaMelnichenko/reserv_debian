@@ -50,4 +50,17 @@ return function () {
         preg_match('/\bdb_query\s*\(/', $employeeLoop),
         'Presence rendering must not issue one query per employee'
     );
+
+    ob_start();
+    get_phone_info(18, '123', '+7 000 000-00-01', '+7 000 000-00-02', 'employee@example.invalid');
+    $contacts = ob_get_clean();
+    test_assert_true(strpos($contacts, 'id="u18-contacts"') !== false && strpos($contacts, 'role="tooltip"') !== false, 'Contact tooltip must have an accessible unique ID');
+    test_assert_true(strpos($contacts, 'presence-copy-hint') !== false && strpos($contacts, 'Скопировать эл. почту') !== false, 'Copy hint must live inside the contact tooltip');
+    test_assert_true(strpos($contacts, '+7 000 000-00-01') !== false && strpos($contacts, '+7 000 000-00-02') !== false, 'Combining hints must preserve both phone numbers');
+    ob_start();
+    get_phone_info(19, '456', '', '', '');
+    $noEmailContacts = ob_get_clean();
+    test_assert_true(strpos($noEmailContacts, 'presence-copy-hint') === false, 'Employees without email must not offer email copying');
+    $page = file_get_contents(__DIR__ . '/../views/index_page.php');
+    test_assert_true(strpos($page, 'title="Скопировать эл. почту"') === false, 'Native copy tooltip must not overlap the custom contacts tooltip');
 };

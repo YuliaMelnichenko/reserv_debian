@@ -1,15 +1,15 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <script type="text/javascript" src="lib/jquery/jquery.js"></script>
-<script type="text/javascript" src="js/tory.js?v=20261218-legacy-icons"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-contact-tooltip"></script>
 <script type="text/javascript" src="js/index-page.js?v=20261218-presence"></script>
-<script type="text/javascript" src="js/presence-controls.js?v=20261218"></script>
+<script type="text/javascript" src="js/presence-controls.js?v=20261218-contact-tooltip"></script>
 
 <?php
 echo "<html lang=\"en\">";
 echo "<head>";
 echo "<title>Система учета времени присутствия сотрудников ООО НПФ &quot;ТОРИ&quot;</title>";
 echo "<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">";
-echo "<link rel=\"stylesheet\" href=\"style/main.css?v=20261218-correction-layout\">";
+echo "<link rel=\"stylesheet\" href=\"style/main.css?v=20261218-contact-tooltip\">";
 echo "</head>";
 echo "<body onload=\"check_day_change();\" bgcolor=\"#ffffff\" >";
 
@@ -356,7 +356,8 @@ if (
       echo "<h5 class=\"activ_text\" data-phone-tooltip=\"u" . (int) $personal_id . "-contacts\">";
       if (trim((string)$email) !== '') {
         echo '<button type="button" class="presence-employee-name" data-copy-email="'
-          . html_escape(trim((string)$email)) . '" title="Скопировать эл. почту">' . html_escape($name) . '</button>';
+          . html_escape(trim((string)$email)) . '" aria-label="' . html_escape($name . ': скопировать эл. почту')
+          . '" aria-describedby="u' . (int)$personal_id . '-contacts">' . html_escape($name) . '</button>';
       } else {
         echo html_escape($name);
       }

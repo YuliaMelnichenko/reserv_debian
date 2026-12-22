@@ -265,8 +265,11 @@ function get_phone_info($employeeId, $phone, $personalPhone, $corporatePhone, $e
         $contacts[] = 'Эл. почта: ' . htmlspecialchars($email);
     }
 
-    echo '<div class="phone_tooltip" data-phone-tooltip-target="' . $tooltipId . '">';
+    echo '<div class="phone_tooltip" role="tooltip" id="' . $tooltipId . '" data-phone-tooltip-target="' . $tooltipId . '">';
     echo implode('<br>', $contacts);
+    if (trim((string)$email) !== '') {
+        echo '<div class="presence-copy-hint">Скопировать эл. почту</div>';
+    }
     echo '</div>';
 }
 

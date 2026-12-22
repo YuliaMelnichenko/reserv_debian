@@ -2131,21 +2131,37 @@ function bindPhoneTooltips() {
 
     if (!tooltip) return;
 
-    el.addEventListener('mouseover', () => {
+    function showPhoneTooltip() {
       const rect = el.getBoundingClientRect();
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const scrollLeft = window.scrollY || document.documentElement.scrollLeft;
+      const feedback = document.getElementById('presence_copy_feedback');
+      if (feedback) feedback.hidden = true;
 
       tooltip.style.display = 'block';
-      tooltip.style.position = 'absolute';
-      tooltip.style.top = `${rect.bottom + scrollTop + 5}px`;
-      tooltip.style.left = `${rect.left + scrollLeft}px`;
-    });
+      tooltip.style.position = 'fixed';
+      const width = tooltip.getBoundingClientRect().width;
+      tooltip.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))}px`;
+      const height = tooltip.getBoundingClientRect().height;
+      const top = rect.bottom + height + 5 <= window.innerHeight - 8
+        ? rect.bottom + 5
+        : Math.max(8, rect.top - height - 5);
+      tooltip.style.top = `${top}px`;
+    }
 
-    el.addEventListener('mouseout', () => {
+    function hidePhoneTooltip() {
+      tooltip.style.display = 'none';
+    }
+
+    el.addEventListener('mouseenter', showPhoneTooltip);
+    el.addEventListener('mouseleave', hidePhoneTooltip);
+    el.addEventListener('focusin', showPhoneTooltip);
+    el.addEventListener('focusout', hidePhoneTooltip);
+  });
+
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.phone_tooltip').forEach(tooltip => {
       tooltip.style.display = 'none';
     });
-  });
+  }, true);
 }
 
 document.addEventListener('keydown', function(event) {

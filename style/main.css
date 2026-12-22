@@ -3033,6 +3033,17 @@ li:hover ul, li.over ul { display: block; }
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
   z-index: 99999;
   white-space: normal;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.phone_tooltip .presence-copy-hint {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #cccccc;
 }
 
 .inWork {
