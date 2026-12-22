@@ -73,7 +73,7 @@ echo "<table class=\"notification-page-table\">";
     echo "</tr>";
 
     $color = "#ddffff";
-    $img = "vector/go1.png.svg";
+    $img = "go1.png";
 
     foreach ($summary['entries'] as $entry)
     {
@@ -101,12 +101,12 @@ echo "<table class=\"notification-page-table\">";
         if ( $color == "#ddffff" )
         { 
           $color = "#ffffff";
-          $img = "vector/go2.png.svg";
+          $img = "go2.png";
         }
         else
         { 
           $color = "#ddffff";
-          $img = "vector/go1.png.svg";
+          $img = "go1.png";
         }  
     }
 
@@ -119,7 +119,7 @@ echo "<table class=\"notification-page-table\">";
 echo "</div>";
 ?>
 
-<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-legacy-icons"></script>
 <script type="text/javascript" charset="utf-8"> 
 
 function update_clock()

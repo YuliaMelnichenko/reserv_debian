@@ -81,8 +81,8 @@ else
         else if ( $status == -1 )
       { 
         $approvedStr = "отклонено"; $bgcolor = "#FFAAAA"; 
-        $ta_approved_str_add1 = "<img title=\"решение принял: $superUserName\" src=\"img/vector/superuserBad.png.svg\">";
-        $ta_approved_str_add2 = " <img title=\"комментарий: $superUserReply\" src=\"img/vector/delaySUExpl2Bad.png.svg\">";
+        $ta_approved_str_add1 = "<img title=\"решение принял: $superUserName\" src=\"img/superuserBad.png\">";
+        $ta_approved_str_add2 = " <img title=\"комментарий: $superUserReply\" src=\"img/delaySUExpl2Bad.png\">";
         $content1 = "<table class=\"slim\" border=0>";
           $content1 .= "<tr>";
             $content1 .= "<td class=\"nopadding_s\" width=\"60\" align=\"left\" >";
@@ -98,8 +98,8 @@ else
       else if ( $status == 1 )
       {
         $approvedStr = "принято"; $bgcolor = "#AAFFAA"; 
-        $ta_approved_str_add1 = "<img title=\"решение принял: $superUserName\" src=\"img/vector/superuserGood.png.svg\">";
-        $ta_approved_str_add2 = " <img title=\"комментарий: $superUserReply\" src=\"img/vector/delaySUExpl2Good.png.svg\">";
+        $ta_approved_str_add1 = "<img title=\"решение принял: $superUserName\" src=\"img/superuserGood.png\">";
+        $ta_approved_str_add2 = " <img title=\"комментарий: $superUserReply\" src=\"img/delaySUExpl2Good.png\">";
         $content1 = "<table class=\"slim\" border=0>";
           $content1 .= "<tr>";
             $content1 .= "<td class=\"nopadding_s\" width=\"60\" align=\"left\" >";

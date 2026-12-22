@@ -10,7 +10,7 @@ echo "<table cellpadding=\"0\" cellspacing=\"0\" border=0>";
       echo "<h5 class=\"big\"><br>Опоздание обусловлено выполнением работ вне офиса?</h5>";
     echo "</td>";
     echo "<td valign=\"middle\" align=\"right\" width = 70>";
-      echo "<img onclick=\"close_explanation_head(); location.reload();\" src=\"img/vector/close.png.svg\">";
+      echo "<img onclick=\"close_explanation_head(); location.reload();\" src=\"img/close.png\">";
     echo "</td>";
   echo "</tr>";
 echo "</table>";        

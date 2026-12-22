@@ -51,10 +51,10 @@ if ( $_SESSION['ss_id'] == 500 || $_SESSION['ss_id'] == 501 ){
         echo "</a>";
       echo "</td>";
       echo "<td width=30 align=\"right\" class=\"nav-icon-cell\">";
-        echo "<img class=\"nav-icon\" title=\"Что нового?\" onclick=\"show_information();\" src=\"img/vector/news.png.svg\">";
+        echo "<img class=\"nav-icon\" title=\"Что нового?\" onclick=\"show_information();\" src=\"img/news.png\">";
       echo "</td>";
       echo "<td width=30 align=\"right\" class=\"nav-icon-cell\">";
-        echo "<img class=\"nav-icon\" title=\"Выйти из системы\" onclick=\"log_out();\" src=\"img/vector/logout3.png.svg\">";
+        echo "<img class=\"nav-icon\" title=\"Выйти из системы\" onclick=\"log_out();\" src=\"img/logout3.png\">";
       echo "</td>";
     echo "</tr>";
   echo "</table>";

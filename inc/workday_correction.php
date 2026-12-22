@@ -86,7 +86,7 @@ function render_workday_correction_dialog($visit, $periodStart, $userId, $mode)
         : 'Введите дату и время ухода!';
     $html = '<div class="reg_out_time workday-correction-dialog"><div class="reg_out_time_head">'
         . '<div class="reg_out_time_text"><h5 class="big">' . $heading . '</h5></div>'
-        . '<div class="reg_out_time_close"><img onclick="close_out_time();" src="img/vector/closeSmall.png.svg" alt="Закрыть"></div></div>';
+        . '<div class="reg_out_time_close"><img onclick="close_out_time();" src="img/closeSmall.png" alt="Закрыть"></div></div>';
 
     if (!is_array($visit)) {
         return $html . '<div class="reg_out_time_body"><h5 class="middle">Незакрытых предыдущих дней не найдено</h5></div>'

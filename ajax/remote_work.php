@@ -74,7 +74,7 @@ if ($supervisors === false || $openRow === false) {
         <?php else: ?>
             <h5 class="big" style="text-align:left;">С кем согласовано:</h5>
         <?php endif; ?>
-        <img id="closeRemoteBtn" src="img/vector/closeSmall.png.svg" style="cursor:pointer; width: 14px; height: 14px;" alt="Закрыть">
+        <img id="closeRemoteBtn" src="img/closeSmall.png" style="cursor:pointer; width: 14px; height: 14px;" alt="Закрыть">
     </div>
 
     <?php if ($openRow): ?>

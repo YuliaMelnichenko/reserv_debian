@@ -41,13 +41,10 @@ return function () {
     }
     foreach ($runtimeFiles as $path) {
         $source = file_get_contents($path);
-        preg_match_all('/vector\/[A-Za-z0-9_-]+\.(?:png|bmp)\.svg/', $source, $references);
-        foreach ($references[0] as $reference) {
-            test_assert_true(is_file($root . '/img/' . $reference), 'Referenced vector must exist: ' . $reference);
-        }
+        test_assert_same(0, preg_match('/vector\/[A-Za-z0-9_-]+\.(?:png|bmp)\.svg/', $source), 'Prepared vectors must remain disconnected until the artwork is approved');
         preg_match_all('/(?<![A-Za-z0-9_-])([A-Za-z0-9_-]+\.(?:png|bmp))(?![A-Za-z0-9_.-])/', $source, $rasterReferences);
         foreach ($rasterReferences[1] as $reference) {
-            test_assert_true(preg_match('/^(vacation|business_trip)[123]\.png$/', $reference) === 1, 'Only countdowns may use raster icons: ' . basename($path) . ': ' . $reference);
+            test_assert_true(is_file($root . '/img/' . $reference), 'Original raster icon must exist: ' . basename($path) . ': ' . $reference);
         }
     }
     $presence = file_get_contents($root . '/views/index_page.php');

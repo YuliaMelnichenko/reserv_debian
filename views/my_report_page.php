@@ -202,7 +202,7 @@ echo "<div class=\"report_window_main\" id=\"report_window_main\">";
     echo "<tr>";
       echo "<td class=\"report_no_padding_no_border\">";
         echo "<div class=\"report_window_head_left\" id=\"report_window_head_left\">";
-          echo "<img src=\"/img/vector/report_head_left.png.svg\">";
+          echo "<img src=\"/img/report_head_left.png\">";
         echo "</div>";
       echo "</td>";
 
@@ -306,6 +306,6 @@ echo "</table>";
 echo "</div>";
 ?>
 
-<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-legacy-icons"></script>
 </body>
 </html>

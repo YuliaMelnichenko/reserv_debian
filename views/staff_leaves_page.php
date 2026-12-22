@@ -7,7 +7,7 @@
     </head>
     <body class="app-page">
         <script type="text/javascript" src="lib/jquery/jquery.js"></script>
-        <script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
+        <script type="text/javascript" src="js/tory.js?v=20261218-legacy-icons"></script>
 
 <?php
 echo "<div align=\"left\">";
@@ -33,7 +33,7 @@ echo "<div id=\"event_buttons\">";
     echo "</div>";
     echo "<div id=\"add_info_block\">";
         echo "<button id=\"btn_add\" title=\"Добавить запись\">";
-            echo "<img src=\"img/vector/plus.png.svg\" alt=\"Добавить запись\" height=\"24\">";
+            echo "<img src=\"img/plus.png\" alt=\"Добавить запись\" height=\"24\">";
         echo "</button>";
     echo "</div>";
 echo "</div>";
@@ -162,7 +162,7 @@ echo "</div>";
     </div>
 </div>
 
-<script type="text/javascript" src="js/staff-leaves.js?v=20261218-svg"></script>
+<script type="text/javascript" src="js/staff-leaves.js?v=20261218-legacy-icons"></script>
 
 <?php
 echo "</td>";

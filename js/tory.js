@@ -1630,7 +1630,7 @@ async function saveRemoteWork() {
       if (employeeId) {
         const icon = document.querySelector(`img.work-status[data-emp="${employeeId}"]`);
         if (icon) {
-          icon.src = "img/vector/remoteWorkIcon2.png.svg";
+          icon.src = "img/remoteWorkIcon2.png";
           icon.title = "Работает удаленно";
         } else {
           console.warn('Иконка work-status для сотрудника не найдена в DOM, employeeId=', employeeId);
@@ -1689,7 +1689,7 @@ async function finishRemoteWork() {
       if (employeeId) {
         const icon = document.querySelector(`img.work-status[data-emp="${employeeId}"]`);
         if (icon) {
-          icon.src = "img/vector/in_work2.png.svg";
+          icon.src = "img/in_work2.png";
           icon.title = "На рабочем месте";
         } else {
           console.warn('Иконка work-status для сотрудника не найдена в DOM, employeeId=', employeeId);

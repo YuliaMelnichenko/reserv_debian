@@ -91,7 +91,7 @@ $useBkColor = 0;
     {
       $approvedStr = "отклонено"; $cellColor = "#FFAAAA";
       $decisionTitle = html_escape("решение принял: $superUserName");
-      $ta_approved_str_add1 = " <img title=\"$decisionTitle\" src=\"img/vector/superuserBad.png.svg\">";
+      $ta_approved_str_add1 = " <img title=\"$decisionTitle\" src=\"img/superuserBad.png\">";
 
       $content1 = "<table cellpadding=\"0\" cellspacing=\"0\" border=0>";
         $content1 .= "<tr>";
@@ -110,7 +110,7 @@ $useBkColor = 0;
     {
       $approvedStr = "принято"; $cellColor = "#AAFFAA";
       $decisionTitle = html_escape("решение принял: $superUserName");
-      $ta_approved_str_add1 = " <img title=\"$decisionTitle\" src=\"img/vector/superuserGood.png.svg\">";
+      $ta_approved_str_add1 = " <img title=\"$decisionTitle\" src=\"img/superuserGood.png\">";
 
       $content1 = "<table cellpadding=\"0\" cellspacing=\"0\" border=0>";
         $content1 .= "<tr>";

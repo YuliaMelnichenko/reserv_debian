@@ -92,7 +92,7 @@ echo "<td class=\"add_time notification-view-cell\">"."<h5 class=\"big\">Про�
 echo "</tr>";
 
 $color = "#ddffff";
-$img = "vector/go1.png.svg";
+$img = "go1.png";
 
 foreach ($summary['entries'] as $entry)
 {
@@ -128,12 +128,12 @@ foreach ($summary['entries'] as $entry)
     if ( $color == "#ddffff" )
     { 
       $color = "#ffffff";
-      $img = "vector/go2.png.svg";
+      $img = "go2.png";
     }
     else
     { 
       $color = "#ddffff";
-      $img = "vector/go1.png.svg";
+      $img = "go1.png";
     }  
 }
 
@@ -145,7 +145,7 @@ echo "</div>";
 echo "</div>";
 ?>
 
-<script type="text/javascript" src="js/tory.js?v=20261218-svg"></script>
+<script type="text/javascript" src="js/tory.js?v=20261218-legacy-icons"></script>
 <script type="text/javascript" charset="utf-8"> 
 
 function update_clock()

@@ -10,7 +10,7 @@ include_once __DIR__ . "/../funcs.php";
 
 echo "<div id=\"add_sport_pause\">";
   echo "<div id =\"close_window_sport_pause\">";
-    echo "<img onclick=\"close_sport_pause();\" src=\"img/vector/closeSmall.png.svg\" style=\"cursor:pointer\">";
+    echo "<img onclick=\"close_sport_pause();\" src=\"img/closeSmall.png\" style=\"cursor:pointer\">";
   echo "</div>";
   echo "<div>";
     echo "<h5 valign=\"middle\" align=\"left\" class=\"big\">Причина приостановки</h5>";

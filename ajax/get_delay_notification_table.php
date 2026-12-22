@@ -36,7 +36,7 @@ echo "<td class=\"add_time notification-view-cell\"><h5 class=\"big\">Просм
 echo "</tr>";
 
 $color = "#ddffff";
-$img = "vector/go1.png.svg";
+$img = "go1.png";
 
 foreach ($summary['entries'] as $entry)
 {
@@ -71,12 +71,12 @@ foreach ($summary['entries'] as $entry)
     if ( $color == "#ddffff" )
     { 
       $color = "#ffffff";
-      $img = "vector/go2.png.svg";
+      $img = "go2.png";
     }
     else
     { 
       $color = "#ddffff";
-      $img = "vector/go1.png.svg";
+      $img = "go1.png";
     }  
 }
 

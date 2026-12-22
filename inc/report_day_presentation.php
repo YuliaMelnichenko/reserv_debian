@@ -176,60 +176,60 @@ function get_cell_content_by_stat( $stats, $index, $cellWidth, $userId, $default
 
 
   $dayColor = "#DDFFDD";
-  $timeSpendImg = "img/vector/workTimeGood.png.svg";
-  $lunchImg = "img/vector/lunchTimeGood.png.svg";
-  $addTimeImg = "img/vector/AddworkTimeGood.png.svg";
-  $pauseTimeImg = "img/vector/PauseTimeGood.png.svg";
-  $addTimeListImg = "img/vector/AddworkTimeListGood.png.svg";
-  $penaltyImg = "img/vector/PenaltyGood.png.svg";
-  $remoteWorkImg = "img/vector/remoteWorkGood.png.svg";
+  $timeSpendImg = "img/workTimeGood.png";
+  $lunchImg = "img/lunchTimeGood.png";
+  $addTimeImg = "img/AddworkTimeGood.png";
+  $pauseTimeImg = "img/PauseTimeGood.png";
+  $addTimeListImg = "img/AddworkTimeListGood.png";
+  $penaltyImg = "img/PenaltyGood.png";
+  $remoteWorkImg = "img/remoteWorkGood.png";
   $cellaligment = "left";
 
   if ( $dayNorm > $resultTime )
   {
     $dayColor = "#FFDDDD";
-    $timeSpendImg = "img/vector/workTimeBad.png.svg";
-    $lunchImg = "img/vector/lunchTimeBad.png.svg";
-    $addTimeImg = "img/vector/AddworkTimeBad.png.svg";
-    $pauseTimeImg = "img/vector/PauseTimeBad.png.svg";
-    $addTimeListImg = "img/vector/AddworkTimeListBad.png.svg";
-    $penaltyImg = "img/vector/PenaltyBad.png.svg";
-    $remoteWorkImg = "img/vector/remoteWorkBad.png.svg";
+    $timeSpendImg = "img/workTimeBad.png";
+    $lunchImg = "img/lunchTimeBad.png";
+    $addTimeImg = "img/AddworkTimeBad.png";
+    $pauseTimeImg = "img/PauseTimeBad.png";
+    $addTimeListImg = "img/AddworkTimeListBad.png";
+    $penaltyImg = "img/PenaltyBad.png";
+    $remoteWorkImg = "img/remoteWorkBad.png";
   }
 
   if ( $currentDate == $days_dates_set OR $isWeekend OR $isholiday )
   {
     $dayColor = "#ddeeff";
-    $timeSpendImg = "img/vector/workTimeCur.png.svg";
-    $lunchImg = "img/vector/lunchTimeCur.png.svg";
-    $addTimeImg = "img/vector/AddworkTimeCur.png.svg";
-    $pauseTimeImg = "img/vector/PauseTimeCur.png.svg";
-    $addTimeListImg = "img/vector/AddworkTimeListCur.png.svg";
-    $penaltyImg = "img/vector/PenaltyCur.png.svg";
-    $remoteWorkImg = "img/vector/remoteWorkCur.png.svg";
+    $timeSpendImg = "img/workTimeCur.png";
+    $lunchImg = "img/lunchTimeCur.png";
+    $addTimeImg = "img/AddworkTimeCur.png";
+    $pauseTimeImg = "img/PauseTimeCur.png";
+    $addTimeListImg = "img/AddworkTimeListCur.png";
+    $penaltyImg = "img/PenaltyCur.png";
+    $remoteWorkImg = "img/remoteWorkCur.png";
   }
 
   if ( $isWeekend OR $isholiday ){
     $dayColor = "#C1CDC4";
-    $timeSpendImg = "img/vector/workTimeGood.png.svg";
-    $lunchImg = "img/vector/lunchTimeGood.png.svg";
-    $addTimeImg = "img/vector/AddworkTimeGood.png.svg";
-    $pauseTimeImg = "img/vector/PauseTimeGood.png.svg";
-    $addTimeListImg = "img/vector/AddworkTimeListGood.png.svg";
-    $penaltyImg = "img/vector/PenaltyGood.png.svg";
-    $remoteWorkImg = "img/vector/remoteWorkGood.png.svg";
+    $timeSpendImg = "img/workTimeGood.png";
+    $lunchImg = "img/lunchTimeGood.png";
+    $addTimeImg = "img/AddworkTimeGood.png";
+    $pauseTimeImg = "img/PauseTimeGood.png";
+    $addTimeListImg = "img/AddworkTimeListGood.png";
+    $penaltyImg = "img/PenaltyGood.png";
+    $remoteWorkImg = "img/remoteWorkGood.png";
     $cellaligment = "left";
   }
 
   if ($isStaffLeave == 1){
     $dayColor = "#C1CDC4";
-    $timeSpendImg = "img/vector/workTimeGood.png.svg";
-    $lunchImg = "img/vector/lunchTimeGood.png.svg";
-    $addTimeImg = "img/vector/AddworkTimeGood.png.svg";
-    $pauseTimeImg = "img/vector/PauseTimeGood.png.svg";
-    $addTimeListImg = "img/vector/AddworkTimeListGood.png.svg";
-    $penaltyImg = "img/vector/PenaltyGood.png.svg";
-    $remoteWorkImg = "img/vector/remoteWorkGood.png.svg";
+    $timeSpendImg = "img/workTimeGood.png";
+    $lunchImg = "img/lunchTimeGood.png";
+    $addTimeImg = "img/AddworkTimeGood.png";
+    $pauseTimeImg = "img/PauseTimeGood.png";
+    $addTimeListImg = "img/AddworkTimeListGood.png";
+    $penaltyImg = "img/PenaltyGood.png";
+    $remoteWorkImg = "img/remoteWorkGood.png";
     $cellaligment = "left";
   }
 
